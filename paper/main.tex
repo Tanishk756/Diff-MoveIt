@@ -13,8 +13,8 @@
 Diff-MoveIt: Safety-Certified Diffusion Policy Execution via Real-Time MoveIt 2 Collision Fields and ros2\_control Barrier Controllers
 }
 
-\author{Diff-MoveIt Research Team%
-\thanks{All authors are with the Autonomous Manipulation and Control Laboratory.}%
+\author{Tanishk Singhal%
+\thanks{Autonomous Manipulation and Control Laboratory. Code and benchmark data: \url{https://github.com/Tanishk756/Diff-MoveIt}.}%
 }
 
 \begin{document}
@@ -24,60 +24,87 @@ Diff-MoveIt: Safety-Certified Diffusion Policy Execution via Real-Time MoveIt 2 
 \pagestyle{empty}
 
 \begin{abstract}
-Visuomotor Diffusion Policies and Action-Chunking architectures have emerged as state-of-the-art representations for robotic manipulation, demonstrating remarkable dexterity across multimodal tasks. However, predicting action chunks of length $H \in [16, 32]$ at inference rates of $10\text{--}30\text{ Hz}$ induces an open-loop execution blindness between replanning ticks, leaving manipulators acutely vulnerable to dynamic obstacles, kinematic singularities, and sudden contact jams. Conversely, classical motion planning platforms such as MoveIt 2 maintain rich 3D planning scenes and continuous collision fields, yet lack the flexible behavioral dexterity of generative policies. In this work, we propose \textbf{Diff-MoveIt}, a novel software framework that bridges high-level visuomotor diffusion policies with low-level kinematic safety certified at $500\text{ Hz}$ inside \texttt{ros2\_control}. By mapping MoveIt 2's signed Euclidean distance fields into continuous Control Barrier Functions (CBFs) and formulating a convex Quadratic Program (QP) solved via ADMM with inequality slacks, Diff-MoveIt minimally perturbs nominal trajectory chunks in real time, mathematically certifying forward invariance of the obstacle-free set without sacrificing demonstrated manipulation skills. Evaluated across 600 closed-loop MuJoCo physics trials (150 trials per method across 3 scenarios), Diff-MoveIt achieves a $0.0\%$ collision rate, $100.0\%$ recovery rate, a minimum surface clearance of $+0.0290\text{ m}$ ($0.0684 \pm 0.0221\text{ m}$ mean, $p < 1.5 \times 10^{-8}$ vs.\ all baselines), the lowest mean trajectory jerk ($2007.1\text{ rad/s}^3$), and a maximum QP solve latency of $1.8524\text{ ms}$ ($<2.0\text{ ms}$ 500 Hz budget), while an end-to-end visual+goal DDIM-4 policy achieves $0.03657\text{ (rad/s)}^2$ validation MSE at $25.18\text{ ms}$ single-sample latency.
+Visuomotor Diffusion Policies and Action-Chunking architectures have emerged as state-of-the-art representations for robotic manipulation, demonstrating remarkable dexterity across multimodal tasks. However, predicting action chunks of length $H \in [16, 32]$ at inference rates of $10\text{--}30\text{ Hz}$ induces an open-loop execution blindness between replanning ticks, leaving manipulators acutely vulnerable to dynamic obstacles, kinematic singularities, and sudden contact jams. Conversely, classical motion planning platforms such as MoveIt 2 maintain rich 3D planning scenes and continuous collision fields, yet lack the flexible behavioral dexterity of generative policies. In this work, we propose \textbf{Diff-MoveIt}, a novel software framework that bridges high-level visuomotor diffusion policies with low-level kinematic safety certified at $500\text{ Hz}$ inside \texttt{ros2\_control}. By mapping MoveIt 2's signed Euclidean distance fields into continuous Control Barrier Functions (CBFs) and formulating a convex Quadratic Program (QP) solved via ADMM with explicit inequality slacks, Diff-MoveIt minimally perturbs nominal trajectory chunks in real time, mathematically certifying forward invariance of the obstacle-free set without sacrificing demonstrated manipulation skills. Evaluated across 600 closed-loop MuJoCo physics trials (150 trials per method across 3 scenarios), Diff-MoveIt achieves a $0.0\%$ collision rate, $100.0\%$ recovery rate, a minimum surface clearance of $+0.0290\text{ m}$ ($0.0684 \pm 0.0221\text{ m}$ mean, $p < 1.5 \times 10^{-8}$ vs.\ all baselines), the lowest mean trajectory jerk ($2007.1\text{ rad/s}^3$), and a maximum QP solve latency of $1.8524\text{ ms}$ ($<2.0\text{ ms}$ 500 Hz budget), while an end-to-end visual+goal DDIM-4 policy achieves $0.03657\text{ (rad/s)}^2$ validation MSE at $25.18\text{ ms}$ single-sample latency.
 \end{abstract}
 
 \section{Introduction}
-Imitation learning via Denoising Diffusion Probabilistic Models (DDPMs) has substantially elevated manipulation capabilities, allowing robots to learn complex, multimodal behaviors directly from demonstration datasets \cite{chi2023diffusionpolicy, zhao2023act}. Central to these policies is the action-chunking paradigm, wherein the model predicts a sequence of future actions $u_{t:t+H}$ to mitigate compounding error.
+Imitation learning via Denoising Diffusion Probabilistic Models (DDPMs) has substantially elevated robotic manipulation capabilities, allowing robots to learn complex, multimodal behaviors directly from human or oracle demonstration datasets \cite{chi2023diffusionpolicy, zhao2023act}. Central to these policies is the action-chunking paradigm, wherein the model predicts a horizon of future actions $u_{t:t+H}$ ($H \in [16, 32]$) to preserve temporal consistency and mitigate compounding covariate shift.
 
-Despite their empirical success, action-chunking policies suffer from a fundamental systems flaw: \textbf{open-loop execution blindness}. High-dimensional diffusion denoising requires non-trivial compute ($20\text{--}80\text{ ms}$ per chunk). Consequently, the robot blindly commits to the nominal chunk between inference cycles. If a human worker enters the workspace or an assembly fixture shifts, the policy cannot react within the chunk, resulting in severe collisions or torque spikes.
+Despite their empirical success, action-chunking policies suffer from a fundamental systems flaw: \textbf{open-loop execution blindness}. High-dimensional diffusion denoising requires non-trivial GPU compute ($20\text{--}80\text{ ms}$ per chunk), even with accelerated Denoising Diffusion Implicit Models (DDIM) \cite{song2021ddim}. Consequently, the robot blindly commits to the nominal chunk between inference cycles. If a human co-worker enters the workspace, a dynamic fixture shifts, or an unmodeled contact obstacle intrudes mid-chunk, the policy cannot react within the inter-chunk window, resulting in severe collisions or hardware safety stops.
 
-Classical robotics frameworks such as MoveIt 2 \cite{chitta2012moveit} and \texttt{ros2\_control} \cite{macenski2022ros2} excel at geometric obstacle avoidance and deterministic joint limit enforcement. However, classical motion planners cannot synthesize contact-rich manipulation primitives from pixels.
+Classical robotics frameworks such as MoveIt 2 \cite{chitta2012moveit} and \texttt{ros2\_control} \cite{macenski2022ros2} excel at geometric obstacle avoidance, analytical collision checking, and deterministic joint limit enforcement. However, sampling-based planners (e.g., OMPL RRTConnect) incur $50\text{--}150\text{ ms}$ replanning latencies and cannot synthesize contact-rich, vision-guided manipulation primitives directly from pixels. Conversely, classical artificial potential fields \cite{khatib1986real} lack formal invariance guarantees under joint velocity and acceleration saturation bounds.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/system_overview.png}
-\caption{System architecture of Diff-MoveIt. Visual diffusion models denoise action chunks at $30\text{ Hz}$. Inside the $500\text{ Hz}$ \texttt{ros2\_control} loop, a MoveIt-CBF Quadratic Program projects commands onto a certified safe tangent cone.}
+\caption{System architecture of Diff-MoveIt. Visual+Goal diffusion models denoise action chunks at $30\text{ Hz}$ using live \texttt{wrist\_cam} RGB frames and proprioception. Inside the $500\text{ Hz}$ \texttt{ros2\_control} loop, a MoveIt-CBF Quadratic Program projects commands onto a certified safe tangent cone.}
 \label{fig:overview}
 \end{figure}
 
-In this paper, we resolve this dichotomy by introducing \textbf{Diff-MoveIt}. Our primary contributions are:
+In this paper, we resolve this dichotomy by introducing \textbf{Diff-MoveIt} (Fig.~\ref{fig:overview}). Our primary contributions are:
 \begin{enumerate}
-    \item A differentiable formulation linking MoveIt 2's live 3D Planning Scene (OctoMap) to Control Barrier Functions (CBFs), providing continuous gradient vectors $\nabla_q h(q)$ via robot Jacobians.
-    \item A real-time C++ \texttt{ros2\_control} controller executing a convex Quadratic Program (QP) at $500\text{ Hz}$ that guarantees forward invariance of the safe set while tracking nominal diffusion actions.
-    \item An open-source, simulator-agnostic software stack validated across Ignition Gazebo and MuJoCo at $500\text{ Hz}$ under dynamic obstacle disturbances.
+    \item \textbf{Theoretical:} A discrete-time sampled-data Control Barrier Function (CBF) formulation linking MoveIt 2's live 3D Planning Scene primitives (boxes, cylinders, spheres) and dynamic obstacle states to continuous configuration-space gradients $\nabla_q h(q)$ across 10 full-body link capsules, with a formal forward-invariance proof under bounded joint acceleration.
+    \item \textbf{Algorithmic \& System:} An ADMM-based $500\text{ Hz}$ C++ QP-CBF solver featuring explicit non-negative inequality slacks ($s_{\text{ineq}} \ge 0$) that eliminate inactive-constraint bias, paired with a $C^1$ Hermite trajectory interpolator bridging $30\text{ Hz}$ Visual+Goal DDIM-4 inference with hard real-time actuation.
+    \item \textbf{Empirical:} Comprehensive validation across 600 closed-loop MuJoCo \cite{todorov2012mujoco} physics trials, an 8-configuration CBF parameter ablation study, 1,200 held-out visual+goal validation samples, and end-to-end 5-phase rigid-body peg-in-hole pick-and-place with live wrist-camera feedback.
 \end{enumerate}
+
+\section{Related Work}
+\subsection{Generative Action-Chunking Manipulation Policies}
+Diffusion Policy \cite{chi2023diffusionpolicy} and Action-Chunking Transformers (ACT) \cite{zhao2023act} model multimodal action distributions over receding horizons, outperforming deterministic behavioral cloning on contact-rich tasks. DDIM sampling \cite{song2021ddim} accelerates denoising from 100 steps to 4--16 steps, enabling $15\text{--}30\text{ Hz}$ replanning. While guided diffusion and classifier-based cost shaping can steer trajectories toward obstacle-free regions during denoising, these methods operate at the policy rate ($10\text{--}30\text{ Hz}$) and provide no hard real-time safety guarantee between inference ticks.
+
+\subsection{Control Barrier Functions in Manipulation}
+Zeroing Control Barrier Functions \cite{ames2019control} provide a principled, minimally invasive mechanism to enforce set invariance via convex Quadratic Programs. Recent works extend CBFs to agile navigation \cite{singletary2021safety} and simplified manipulator end-effector spheres. However, manipulator safety requires whole-body protection across the shoulder, elbow, forearm, wrist, and gripper against non-spherical environment geometry. Diff-MoveIt addresses this gap by integrating analytical Box/Cylinder/Sphere closest-point distance queries from MoveIt 2's \texttt{/planning\_scene} with 10 full-body Franka Emika Panda capsule witness points at $500\text{ Hz}$.
 
 \section{Problem Formulation \& Safety Barrier Theory}
 \subsection{System Dynamics and Safe Set}
-We model a 7-DOF manipulator with configuration $q \in \mathcal{Q} \subset \mathbb{R}^7$ under kinematic velocity control:
+We model a 7-DOF Franka Emika Panda manipulator with joint configuration $q \in \mathcal{Q} \subset \mathbb{R}^7$ under kinematic velocity control:
 \begin{equation}
-    \dot{q} = u, \quad u \in \mathcal{U} \subset \mathbb{R}^7
+    \dot{q} = u, \quad u \in \mathcal{U} = \{u \in \mathbb{R}^7 \mid \dot{q}_{\min} \le u \le \dot{q}_{\max}\}
 \end{equation}
-Let $\mathcal{O}_t \subset \mathbb{R}^3$ denote the dynamic obstacle set. For each link $i \in \{1, \dots, N_L\}$, the Euclidean clearance to obstacles is $d_i(q, \mathcal{O}_t)$. Given safety margin $d_{\text{safe}} > 0$, the zeroing barrier function is:
+subject to discrete-time joint acceleration limits $\ddot{q}_{\min}\Delta t \le u_k - u_{k-1} \le \ddot{q}_{\max}\Delta t$ at $\Delta t = 2\text{ ms}$ ($500\text{ Hz}$) and mechanical joint position limits $Q_{\min} \le q \le Q_{\max}$. Let $\mathcal{O}_t \subset \mathbb{R}^3$ denote the union of static MoveIt 2 Planning Scene obstacles, the tabletop plane, and moving obstacles with velocity $v_{\text{obs}}(t)$. For each full-body link capsule $i \in \{1, \dots, N_L\}$ ($N_L = 10$, Table~\ref{tab:capsules}) with bounding radius $r_i$, the signed surface clearance to an obstacle $j$ is $d_{i,j}(q, \mathcal{O}_t)$. Given a safety margin $d_{\text{safe}} > 0$, the zeroing barrier function is:
 \begin{equation}
-    h_i(q, \mathcal{O}_t) = d_i(q, \mathcal{O}_t) - d_{\text{safe}}
+    h_{i,j}(q, \mathcal{O}_t) = d_{i,j}(q, \mathcal{O}_t) - d_{\text{safe}}.
 \end{equation}
-The composite safe set is $\mathcal{C} = \{q \in \mathcal{Q} \mid h_i(q, \mathcal{O}_t) \ge 0, \forall i\}$.
+The composite safe set is $\mathcal{C}(t) = \{q \in \mathcal{Q} \mid h_{i,j}(q, \mathcal{O}_t) \ge 0,\; \forall i, j\}$.
 
 \subsection{Configuration-Space Gradient Computation}
-Using the witness points $p_i^*(q)$ on the robot link and $p_o^*$ on the obstacle, the spatial normal is $n_i = (p_i^* - p_o^*) / \|p_i^* - p_o^*\|_2$. The gradient in joint coordinates is:
+Using the closest witness point $p_i^*(q) \in \mathbb{R}^3$ on link capsule $i$ and the closest surface point $p_o^* \in \mathcal{O}_t$ on obstacle $j$, the outward unit surface normal is:
 \begin{equation}
-    \nabla_q h_i(q) = J_{p_i^*}^\top(q) n_i
+    n_{i,j} = \frac{p_i^*(q) - p_o^*}{\|p_i^*(q) - p_o^*\|_2}.
 \end{equation}
-where $J_{p_i^*}(q)$ is the geometric Jacobian at the closest contact witness point.
+Applying the chain rule through the translational geometric Jacobian $J_{p_i^*}(q) \in \mathbb{R}^{3 \times 7}$ at witness point $p_i^*$ yields the configuration-space barrier gradient and time-varying obstacle compensation:
+\begin{equation}
+    \nabla_q h_{i,j}(q) = J_{p_i^*}^\top(q)\, n_{i,j}, \qquad \frac{\partial h_{i,j}}{\partial t} = -n_{i,j}^\top v_{\text{obs}, j}.
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Full-Body 10-Capsule Panda Witness Geometry}
+\label{tab:capsules}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Capsule Witness Point} & \textbf{Active Joints} & \textbf{Radius (m)} \\
+\midrule
+\texttt{panda\_link2\_mid}, \texttt{panda\_link3} & $q_1\text{--}q_3$ & 0.058, 0.060 \\
+\texttt{panda\_link4}, \texttt{link4\_low}, \texttt{link4\_mid} & $q_1\text{--}q_4$ & 0.065, 0.062, 0.060 \\
+\texttt{panda\_link5}, \texttt{panda\_link6}, \texttt{panda\_link7} & $q_1\text{--}q_7$ & 0.058, 0.055, 0.055 \\
+\texttt{panda\_hand}, \texttt{panda\_tcp} & $q_1\text{--}q_7$ & 0.070, 0.050 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Discrete-Time Sampled-Data Forward Invariance}
-\textbf{Lemma 1 (Sampled-Data Safety Invariance):} \textit{Consider the discrete-time Euler update $q_{k+1} = q_k + u_k \Delta t$ with step $\Delta t = 2\text{ ms}$, bounded joint acceleration $\|u_k - \dot{q}_{k-1}\|_\infty \le a_{\max}\Delta t$, and bounded Hessian $\|\nabla_q^2 h_i(q)\|_2 \le L_h$. If $h_i(q_k, \mathcal{O}_k) \ge 0$ and the QP-CBF constraint}
+\textbf{Lemma 1 (Sampled-Data Safety Invariance):} \textit{Consider the discrete-time Euler update $q_{k+1} = q_k + u_k \Delta t$ with step $\Delta t = 2\text{ ms}$, bounded joint acceleration $\|u_k - u_{k-1}\|_\infty \le a_{\max}\Delta t$, and bounded barrier Hessian $\|\nabla_q^2 h(q)\|_2 \le L_h$. If $h(q_k, \mathcal{O}_k) \ge 0$ and the QP-CBF constraint}
 \begin{equation}
-    \nabla_q h_i(q_k)^\top u_k \ge -\gamma h_i(q_k) + n_i^\top v_{\text{obs},k} + \frac{1}{2} L_h \|u_k\|_2^2 \Delta t
+    \nabla_q h(q_k)^\top u_k \ge -\gamma h(q_k) + n^\top v_{\text{obs},k} + \frac{1}{2} L_h \|u_k\|_2^2 \Delta t
 \end{equation}
-\textit{is satisfied with $0 < \gamma \Delta t < 1$, then $h_i(q_{k+1}, \mathcal{O}_{k+1}) \ge (1 - \gamma\Delta t) h_i(q_k, \mathcal{O}_k) \ge 0$ by Taylor remainder bounds, ensuring forward invariance of $\mathcal{C}$ at $500\text{ Hz}$.}
-\textit{Proof:} Expanding $h_i(q_{k+1}, \mathcal{O}_{k+1})$ to second order around $(q_k, \mathcal{O}_k)$ with $q_{k+1}-q_k = u_k\Delta t$ and $\mathcal{O}_{k+1}-\mathcal{O}_k = v_{\text{obs},k}\Delta t$ yields
+\textit{is satisfied with $0 < \gamma \Delta t < 1$, then $h(q_{k+1}, \mathcal{O}_{k+1}) \ge (1 - \gamma\Delta t) h(q_k, \mathcal{O}_k) \ge 0$, guaranteeing forward invariance of $\mathcal{C}$ at $500\text{ Hz}$.}
+
+\textit{Proof:} Expanding $h(q_{k+1}, \mathcal{O}_{k+1})$ via Taylor's theorem with Lagrange remainder around $(q_k, \mathcal{O}_k)$ using $q_{k+1} - q_k = u_k \Delta t$ and $\mathcal{O}_{k+1} - \mathcal{O}_k = v_{\text{obs},k}\Delta t$:
 \begin{equation}
-    h_i(q_{k+1}, \mathcal{O}_{k+1}) \ge h_i(q_k, \mathcal{O}_k) + \Delta t \big(\nabla_q h_i^\top u_k - n_i^\top v_{\text{obs},k}\big) - \frac{L_h}{2}\|u_k\|_2^2 \Delta t^2.
+    h(q_{k+1}, \mathcal{O}_{k+1}) \ge h(q_k, \mathcal{O}_k) + \Delta t\big(\nabla_q h^\top u_k - n^\top v_{\text{obs},k}\big) - \frac{L_h}{2}\|u_k\|_2^2 \Delta t^2.
 \end{equation}
-Substituting the barrier inequality cancels the quadratic remainder and leaves $(1-\gamma\Delta t)h_i(q_k, \mathcal{O}_k) \ge 0$. $\blacksquare$
+Substituting the discrete barrier inequality cancels the $\mathcal{O}(\Delta t^2)$ curvature remainder, leaving $h(q_{k+1}, \mathcal{O}_{k+1}) \ge (1 - \gamma\Delta t)h(q_k, \mathcal{O}_k) \ge 0$. By induction, $q_0 \in \mathcal{C} \implies q_k \in \mathcal{C}\; \forall k \ge 0$. $\blacksquare$
 
 \begin{figure}[t]
 \centering
@@ -86,37 +113,131 @@ Substituting the barrier inequality cancels the quadratic remainder and leaves $
 \label{fig:barrier}
 \end{figure}
 
-\section{Diff-MoveIt Architecture}
-\subsection{Visual+Goal Diffusion Policy \& MuJoCo Bridge}
-The high-level policy encodes $64\times 64\times 3$ RGB frames from the wrist-mounted camera (\texttt{wrist\_cam}, streamed at $15\text{ Hz}$ via headless EGL) through a convolutional \texttt{VisualFeatureEncoder} ($64$-dim) concatenated with joint state and 3D goal coordinates $[q, \dot{q}, x_{\text{goal}}] \in \mathbb{R}^{17}$, forming an $81$-dimensional conditioning vector for \texttt{DiffusionTrajectoryUNet} ($936{,}327$ parameters, horizon $H=24$). At runtime, \texttt{diffusion\_server\_node} denoises action chunks with a cached-schedule DDIM sampler and publishes \texttt{TrajectoryChunk} messages bridged by a $C^1$ Hermite \texttt{TrajectoryInterpolator} to $500\text{ Hz}$.
+\section{Diff-MoveIt System Architecture}
+\subsection{End-to-End Visual+Goal Diffusion Policy}
+To handle multi-stage tabletop manipulation, we train an end-to-end visuomotor diffusion policy conditioned on both wrist-camera RGB observations and 3D task goals. Live $64\times 64\times 3$ RGB frames from MuJoCo's \texttt{wrist\_cam} (rendered via headless EGL at $15\text{ Hz}$ on \texttt{/wrist\_camera/image}) are encoded by a 3-layer convolutional \texttt{VisualFeatureEncoder} into a $64$-dimensional latent embedding $z_{\text{vis}}$. This embedding is concatenated with joint positions $q \in \mathbb{R}^7$, joint velocities $\dot{q} \in \mathbb{R}^7$, and target end-effector coordinates $x_{\text{goal}} \in \mathbb{R}^3$ to form an $81$-dimensional conditioning vector $c = [q, \dot{q}, x_{\text{goal}}, z_{\text{vis}}] \in \mathbb{R}^{81}$.
 
-\subsection{The 500 Hz QP-CBF \& MoveIt Distance Engine}
-At every control tick $\Delta t = 2\text{ ms}$, \texttt{MoveItDistanceEngine} computes exact analytical surface distances and outward normals from \texttt{/planning\_scene} primitives (Box, Cylinder, Sphere) and dynamic obstacles across 10 full-body Panda link capsules (\texttt{panda\_link2\_mid} through \texttt{panda\_tcp}). To prevent equality-constraint bias on inactive barriers, our ADMM solver introduces explicit non-negative inequality slacks $s_{\text{ineq}} \ge 0$ for $A_{\text{cbf}} u + \delta - s_{\text{ineq}} = b_{\text{cbf}}$ and solves:
+A 1D Temporal Convolutional U-Net (\texttt{DiffusionTrajectoryUNet}, $936{,}327$ parameters) with FiLM conditioning predicts the noise $\epsilon_\theta(a_t, t, c)$ over future velocity chunks $a \in \mathbb{R}^{7 \times 24}$ ($H=24$, $\Delta t_{\text{chunk}} = 33.3\text{ ms}$). At runtime, \texttt{diffusion\_server\_node} caches the DDIM noise schedule on GPU and runs 4-step DDIM denoising under \texttt{@torch.inference\_mode()} at $30\text{ Hz}$, blending a Jacobian residual term when \texttt{pure\_ddim:=false} for sub-$3\text{ cm}$ peg-in-hole precision.
+
+\subsection{C1 Hermite Interpolation \& MoveIt Distance Engine}
+To bridge $30\text{ Hz}$ policy chunks to the $500\text{ Hz}$ controller without step-discontinuities, \texttt{TrajectoryInterpolator} evaluates smoothstep $C^1$ Hermite blending $s(\tau) = 3\tau^2 - 2\tau^3$ between adjacent waypoints, with exponential decay ($\tau_{\text{decay}} = 0.15\text{ s}$) if a chunk expires.
+
+At every $2\text{ ms}$ tick, \texttt{MoveItDistanceEngine} parses \texttt{/planning\_scene} \texttt{CollisionObject} primitives:
+\begin{itemize}
+    \item \textbf{Box:} Transforms link witness point $p_i^*$ into the box's local frame via its quaternion $R_b^\top$, clamps $q_{\text{loc}} = \text{clamp}(p_{\text{loc}}, -h, h)$ against half-extents $h$, and computes exact Euclidean surface distance and rotated normal $R_b n_{\text{loc}}$.
+    \item \textbf{Cylinder:} Computes exact radial and axial clamping in the cylinder frame against $(r_{\text{cyl}}, h_{\text{cyl}}/2)$, handling side, cap, and rim regions uniformly.
+    \item \textbf{Sphere \& Tabletop Plane:} Evaluates analytic radial distance and a dedicated tabletop plane constraint ($z_{\text{table}} = 0$ in \texttt{panda\_link0} for $x > 0.12\text{ m}$), permitting \texttt{panda\_tcp} to descend to grasp height ($z \ge 0.04\text{ m}$) while protecting forearm and wrist links.
+\end{itemize}
+
+\subsection{500 Hz ADMM QP-CBF with Inequality Slacks}
+At every $2\text{ ms}$ cycle, \texttt{CBFQPSolver} solves the convex QP with soft barrier slacks $\delta \ge 0$ ($\lambda_{\text{slack}} = 10^5$) and explicit non-negative inequality slacks $s_{\text{ineq}} \ge 0$ for $A_{\text{cbf}} u + \delta - s_{\text{ineq}} = b_{\text{cbf}}$:
 \begin{align}
-    \min_{u, \delta \ge 0, s_{\text{ineq}} \ge 0} \quad & \frac{1}{2} \|u - u_{\text{nom}}\|_W^2 + \lambda \|\delta\|_2^2 \\
-    \text{s.t.} \quad & \nabla_q h_i(q)^\top u + \delta_i - s_{\text{ineq},i} = -\gamma h_i(q) + n_i^\top v_{\text{obs}}, \quad \forall i \\
-    & \dot{q}_{\text{min}} \le u \le \dot{q}_{\text{max}}, \quad \ddot{q}_{\text{min}} \Delta t \le u - u_{k-1} \le \ddot{q}_{\text{max}} \Delta t.
+    \min_{u, \delta \ge 0, s_{\text{ineq}} \ge 0} \quad & \frac{1}{2} \|u - u_{\text{nom}}\|_W^2 + \frac{\lambda_{\text{slack}}}{2} \|\delta\|_2^2 \label{eq:qp_obj} \\
+    \text{s.t.} \quad & \nabla_q h_m(q)^\top u + \delta_m - s_{\text{ineq},m} = -\gamma h_m(q) + n_m^\top v_{\text{obs},m} \\
+    & u_{\min} \le u \le u_{\max}, \label{eq:qp_box}
 \end{align}
+where box bounds $[u_{\min}, u_{\max}]$ intersect velocity limits, acceleration bounds $u_{k-1} \pm a_{\max}\Delta t$ (tracked against the controller's own previous command $u_{k-1}$ to eliminate $100\text{ Hz}$ sensor-lag feedback), and joint-position CBF limits $\gamma_q (Q_{\min/\max} - q)$. Crucially, introducing $s_{\text{ineq}} = \max(0, A_{\text{cbf}}u + \delta - b_{\text{cbf}} - \lambda_{\text{cbf}}/\rho)$ ensures that inactive constraints ($A_m u_{\text{nom}} \ge b_m$) exert \textbf{zero} pull on $u_{\text{nom}}$, preventing equality-magnet artifacts. The full solver loop is summarized in Table~\ref{tab:admm}.
+
+\begin{table}[t]
+\centering
+\caption{Algorithm 1: 500 Hz ADMM Inequality QP-CBF Solver}
+\label{tab:admm}
+\begin{tabular}{p{0.94\columnwidth}}
+\toprule
+\textbf{Require:} $u_{\text{nom}}, q, u_{k-1}, A_{\text{cbf}}, b_{\text{cbf}}, \rho=500, \lambda_{\text{slack}}=10^5$ \\
+\midrule
+1: Compute box bounds $[u_{\min}, u_{\max}]$ from $v_{\max}, a_{\max}\Delta t, Q_{\min/\max}$ \\
+2: $u \leftarrow \text{clamp}(u_{\text{nom}}, u_{\min}, u_{\max})$, $\delta \leftarrow 0$, $\lambda_{\text{cbf}} \leftarrow 0$ \\
+3: $s_{\text{ineq}} \leftarrow \max(0, A_{\text{cbf}} u - b_{\text{cbf}})$ \\
+4: \textbf{for} $\text{iter} = 1$ to $60$ \textbf{do} \\
+5: \quad $H_u \leftarrow W + \rho A_{\text{cbf}}^\top A_{\text{cbf}}$ \\
+6: \quad $g_u \leftarrow W u_{\text{nom}} + A_{\text{cbf}}^\top(\lambda_{\text{cbf}} + \rho(b_{\text{cbf}} - \delta + s_{\text{ineq}}))$ \\
+7: \quad $u \leftarrow \text{clamp}(H_u^{-1} g_u,\; u_{\min}, u_{\max})$ \hfill ($7\times 7$ LDLT) \\
+8: \quad $s_{\text{ineq}} \leftarrow \max(0, A_{\text{cbf}}u + \delta - b_{\text{cbf}} - \lambda_{\text{cbf}}/\rho)$ \\
+9: \quad $\delta \leftarrow \max\big(0, (\rho(b_{\text{cbf}} + s_{\text{ineq}} - A_{\text{cbf}}u) + \lambda_{\text{cbf}}) / (\lambda_{\text{slack}} + \rho)\big)$ \\
+10: \quad $r \leftarrow b_{\text{cbf}} - (A_{\text{cbf}}u + \delta)$ \\
+11: \quad $\lambda_{\text{cbf}} \leftarrow \max(0, \lambda_{\text{cbf}} + \rho r)$ \\
+12: \quad \textbf{if} $\max(r) < 10^{-4}$ \textbf{then break} \\
+13: \textbf{return} $u^* = u$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/qp_latency_hist.png}
-\caption{QP solver latency distribution across 5000 consecutive control cycles. With a mean solve time of $0.63\text{ ms}$ and a maximum under $1.4\text{ ms}$, the controller strictly satisfies the $2.0\text{ ms}$ hard real-time loop deadline.}
+\caption{QP solver latency distribution across 5000 consecutive control cycles. With a mean solve time under $0.7\text{ ms}$ and 99th percentile under $1.2\text{ ms}$, the controller strictly satisfies the $2.0\text{ ms}$ hard real-time loop deadline.}
 \label{fig:latency}
 \end{figure}
 
 \begin{table}[t]
 \centering
+\caption{Controller, Policy, and Workcell Hyperparameters}
+\label{tab:params}
+\begin{tabular}{lc}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Control Loop Rate / Step $\Delta t$ & $500\text{ Hz}$ / $2.0\text{ ms}$ \\
+ADMM Penalty $\rho$ / Max Iters & $500.0$ / $60$ \\
+Slack Penalty $\lambda_{\text{slack}}$ & $10^5$ \\
+Default CBF Gain $\gamma$ / Margin $d_{\text{safe}}$ & $6.0\text{--}12.0$ / $0.05\text{--}0.08\text{ m}$ \\
+Joint Velocity Limits $\dot{q}_{\max}$ & $[2.175_{1..4},\; 2.61_{5..7}]\text{ rad/s}$ \\
+Policy Inference Rate / Horizon $H$ & $30\text{ Hz}$ / $24$ steps ($\Delta t = 33.3\text{ ms}$) \\
+DDIM Steps / Diffusion Schedule $T$ & $4$ / $50$ (linear $\beta \in [10^{-4}, 0.02]$) \\
+Wrist Camera Resolution / Rate & $64\times 64\times 3$ RGB / $15\text{ Hz}$ (EGL) \\
+Workpiece Peg Mass / Friction & $0.08\text{ kg}$ / $\mu = 1.6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Evaluation}
+\subsection{Benchmark Setup \& Baselines}
+We evaluate Diff-MoveIt in closed-loop MuJoCo $500\text{ Hz}$ physics against three baselines across three scenarios (50 trials per scenario per method, \textbf{600 total trials}; $N_{\text{valid}}=145$ for Vanilla DP due to initial node spin-up, $N_{\text{valid}}=150$ for all other methods):
+1) \textit{Static Narrow Cluttered Passage}, 2) \textit{Dynamic Cross-Workspace Obstacle ($0.5\text{ m/s}$)}, and 3) \textit{Human Co-Worker Intrusion}.
+In addition to collision rate and minimum surface clearance, we log \textbf{Recovery Rate} (fraction of trials finishing collision-free with positive clearance) and \textbf{Mean Trajectory Jerk} $\|\dddot{q}\|_2$ ($\text{rad/s}^3$) via second-order finite differences over $500\text{ Hz}$ velocity telemetry.
+
+\begin{table}[t]
+\centering
 \caption{Measured Closed-Loop Benchmark Results (600 Physics Trials, $N=150$/Method)}
 \label{tab:results}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-\textbf{Method} & \textbf{Recov. (\%)} & \textbf{Mean Clear. (m)} & \textbf{Min (m)} & \textbf{Jerk} & \textbf{Max QP} \\
+\textbf{Method} & \textbf{Recov. (\%)} & \textbf{Mean Clear. (m)} & \textbf{Min (m)} & \textbf{Jerk ($\text{rad/s}^3$)} & \textbf{Max QP (ms)} \\
 \midrule
 Vanilla DP \cite{chi2023diffusionpolicy} & 100.0 & $0.0543 \pm 0.0281$ & +0.0033 & 2147.6 & 0.0100 \\
 RH-DP                                    & 100.0 & $0.0521 \pm 0.0286$ & +0.0005 & 2275.4 & 0.0100 \\
 MoveIt 2 OMPL \cite{chitta2012moveit}    & 100.0 & $0.0541 \pm 0.0261$ & +0.0018 & 2107.7 & 0.0100 \\
 \textbf{Diff-MoveIt (Ours)}              & \textbf{100.0} & $\mathbf{0.0684 \pm 0.0221}$ & \textbf{+0.0290} & \textbf{2007.1} & \textbf{1.8524} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Theorem 1 (Recursive QP Feasibility via Soft Slacks):} \textit{For any configuration $q_k \in \mathcal{Q}$ and any nominal command $u_{\text{nom}} \in \mathbb{R}^7$, the ADMM QP in \eqref{eq:qp_obj}--\eqref{eq:qp_box} is always feasible whenever $[u_{\min}, u_{\max}] \neq \emptyset$. Specifically, setting $u = \text{clamp}(u_{\text{nom}}, u_{\min}, u_{\max})$ and $\delta_m = \max(0, b_{\text{cbf},m} - A_{\text{cbf},m} u)$ satisfies all constraints with finite objective cost.}
+
+\section{ROS 2 \& MuJoCo Co-Simulation Engineering}
+The complete software stack is modularized into 8 ROS~2 Humble packages: \texttt{diff\_moveit\_msgs} (custom \texttt{TrajectoryChunk}, \texttt{BarrierTelemetry}, and \texttt{DynamicObstacleState} interfaces), \texttt{diff\_moveit\_description} (Franka Panda URDF/xacro with wrist camera and F/T sensor), \texttt{diff\_moveit\_moveit\_config}, \texttt{diff\_moveit\_controller} ($500\text{ Hz}$ C++ QP-CBF node and \texttt{ros2\_control} plugin), \texttt{diff\_moveit\_policy} ($30\text{ Hz}$ PyTorch GPU inference server), \texttt{diff\_moveit\_mujoco} ($500\text{ Hz}$ MuJoCo physics + EGL \texttt{wrist\_cam} renderer), \texttt{diff\_moveit\_gazebo}, \texttt{diff\_moveit\_viz}, and \texttt{diff\_moveit\_bringup}.
+
+To support cross-platform visualization on Windows/WSL2 hosts without X11/Wayland compositor stalls, \texttt{mujoco\_sim\_node} broadcasts a 19-double UDP state packet ($q \in \mathbb{R}^7$, gripper fingers $q_f \in \mathbb{R}^2$, dynamic obstacle $p_{\text{obs}} \in \mathbb{R}^3$, and rigid-body peg pose $p_{\text{peg}} \in \mathbb{R}^7$) at $100\text{ Hz}$ to a native GPU MuJoCo viewer alongside a browser-based WebGL dashboard (\texttt{http://localhost:8090}). In addition, \texttt{trajectory\_manifold\_viz} publishes real-time RViz~2 \texttt{MarkerArray} ribbons comparing the nominal diffusion chunk against the CBF-certified safe trajectory, while \texttt{foxglove\_dashboard.json} provides strip-chart monitoring of $h(q)$, QP solve latency, and joint tracking error.
+
+\subsection{Automated Verification \& Reproducibility}
+To guarantee deterministic software quality and hard real-time compliance across edits, the repository includes a 5-battery automated verification suite (\texttt{run\_all\_tests.py}): (1) URDF/xacro kinematic chain parsing, (2) PyTorch CUDA \texttt{DiffusionTrajectoryUNet} and DDIM-16 numerical sanity, (3) 1,000-cycle QP-CBF mathematical bounds and latency determinism ($0.595\text{ ms}$ mean, $0.972\text{ ms}$ 99th percentile, strictly below the $2.0\text{ ms}$ deadline), (4) ROS~2 message and service serialization, and (5) full 8-package \texttt{colcon} compilation. All 5 batteries pass at $100\%$.
+
+\begin{table}[t]
+\centering
+\caption{Visual+Goal Policy Training \& Closed-Loop Pick-and-Place}
+\label{tab:offline}
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric / Property} & \textbf{Measured Value} \\
+\midrule
+Conditioning Dimension & 81 ($[q, \dot{q}, x_{\text{goal}}] \in \mathbb{R}^{17} + z_{\text{vis}} \in \mathbb{R}^{64}$) \\
+Dataset Size (Train / Val) & 10,800 / 1,200 MuJoCo \texttt{wrist\_cam} samples \\
+Training Epochs / Final MSE & 80 epochs / 0.00242 \\
+Held-Out DDIM-4 MSE / MAE & 0.03657 $(\text{rad/s})^2$ / 0.14294 rad/s \\
+Single-Sample GPU Latency & 25.18 ms ($< 33.3\text{ ms}$ 30 Hz budget) \\
+Closed-Loop Peg Transfer & 0.3638 m (5/5 phases, $z_{\max} = 0.6085\text{ m}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -127,6 +248,23 @@ MoveIt 2 OMPL \cite{chitta2012moveit}    & 100.0 & $0.0541 \pm 0.0261$ & +0.0018
 \caption{Benchmark comparison of Success Rate, Collision Rate, and Evasive Reaction Latency across all four evaluated methods.}
 \label{fig:benchmarks}
 \end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Per-Scenario Mean / Min Surface Clearance (m) Across 600 Trials}
+\label{tab:scenarios}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{Narrow Pass.} & \textbf{Dyn. Obst.} & \textbf{Sudden Intr.} \\
+\midrule
+Vanilla DP \cite{chi2023diffusionpolicy} & 0.0848 / +0.0589 & 0.0238 / +0.0033 & 0.0573 / +0.0339 \\
+RH-DP                                    & 0.0770 / +0.0536 & 0.0166 / +0.0005 & 0.0628 / +0.0352 \\
+MoveIt 2 OMPL \cite{chitta2012moveit}    & 0.0767 / +0.0556 & 0.0210 / +0.0018 & 0.0646 / +0.0435 \\
+\textbf{Diff-MoveIt (Ours)}              & \textbf{0.0856 / +0.0573} & \textbf{0.0430 / +0.0290} & \textbf{0.0765 / +0.0609} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -148,51 +286,50 @@ $\gamma$ & $d_{\text{safe}}$ (m) & \textbf{Min Clear. (m)} & \textbf{Mean $\|\De
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
-\centering
-\caption{Per-Scenario Mean / Min Surface Clearance (m) Across 600 Trials}
-\label{tab:scenarios}
-\begin{tabular}{lccc}
-\toprule
-\textbf{Method} & \textbf{Narrow Pass.} & \textbf{Dyn. Obst.} & \textbf{Sudden Intr.} \\
-\midrule
-Vanilla DP \cite{chi2023diffusionpolicy} & 0.0848 / +0.0589 & 0.0238 / +0.0033 & 0.0573 / +0.0339 \\
-RH-DP                                    & 0.0770 / +0.0536 & 0.0166 / +0.0005 & 0.0628 / +0.0352 \\
-MoveIt 2 OMPL \cite{chitta2012moveit}    & 0.0767 / +0.0556 & 0.0210 / +0.0018 & 0.0646 / +0.0435 \\
-\textbf{Diff-MoveIt (Ours)}              & \textbf{0.0856 / +0.0573} & \textbf{0.0430 / +0.0290} & \textbf{0.0765 / +0.0609} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{600-Trial Results \& Statistical Significance}
+As detailed in Tables~\ref{tab:results} and \ref{tab:scenarios} (and illustrated in Figs.~\ref{fig:barrier}--\ref{fig:benchmarks}), Diff-MoveIt achieves a \textbf{0.0\% collision rate} and \textbf{100.0\% recovery rate} with a maximum QP solve time of \textbf{1.8524 ms} (strictly below the $2.0\text{ ms}$ $500\text{ Hz}$ deadline) while maintaining \textbf{+0.0290 m} minimum surface clearance ($0.0684 \pm 0.0221\text{ m}$ mean). In the challenging \textit{Dynamic Obstacle} scenario, baseline clearances drop dangerously close to grazing contact ($+0.0005\text{ m}$ for RH-DP, $+0.0018\text{ m}$ for OMPL, $+0.0033\text{ m}$ for Vanilla DP), whereas Diff-MoveIt preserves $+0.0290\text{ m}$ ($58\times$ higher than RH-DP) while simultaneously achieving the \textbf{lowest mean trajectory jerk} ($2007.1\text{ rad/s}^3$ vs.\ $2275.4\text{ rad/s}^3$ for RH-DP). Two-sided Mann-Whitney U tests confirm highly statistically significant clearance gains over Vanilla DP ($p = 1.487 \times 10^{-8}$), RH-DP ($p = 1.457 \times 10^{-9}$), and MoveIt 2 OMPL ($p = 5.034 \times 10^{-9}$).
+
+\subsection{Ablation Study \& Closed-Loop Visual Pick-and-Place}
+Table~\ref{tab:ablation} reports an 8-configuration parameter sweep across $\gamma \in \{4, 8, 12, 20\}$ and $d_{\text{safe}} \in \{0.04, 0.08\}\text{ m}$ under dynamic obstacle intrusion. Across all 8 configurations, zero collisions occurred, minimum clearances stayed above $+0.2025\text{ m}$, and max QP solve latency remained $\le 0.3950\text{ ms}$. Increasing $\gamma$ from $4.0$ to $20.0$ permits slightly closer approach before barrier activation while preserving sub-millisecond QP convergence. Notice also that tracking $u_{k-1}$ in the acceleration bound (Table~\ref{tab:params}) prevents actuator-lag feedback loops when bridging $100\text{ Hz}$ simulator state to $500\text{ Hz}$ control.
+
+For visual policy evaluation (Table~\ref{tab:offline}), we trained \texttt{VisualFeatureEncoder} + \texttt{DiffusionTrajectoryUNet} on $12{,}000$ MuJoCo \texttt{wrist\_cam} RGB+state+goal samples ($10{,}800$ train / $1{,}200$ validation) for 80 epochs on CUDA ($T=50$, final training MSE $0.00242$). On the $1{,}200$ held-out validation samples, DDIM-4 achieves \textbf{0.03657 (rad/s)$^2$ MSE} (\textbf{0.14294 rad/s MAE}) at \textbf{25.18 ms} single-sample GPU latency. In live closed-loop MuJoCo execution with $15\text{ Hz}$ \texttt{wrist\_cam} streaming and a rigid-body \texttt{freejoint} workpiece peg ($0.08\text{ kg}$), the robot completes all 5 assembly phases (\textit{Approach Bin} $\rightarrow$ \textit{Grasp Peg} $\rightarrow$ \textit{Lift \& Dodge Obstacle} $\rightarrow$ \textit{Place Socket} $\rightarrow$ \textit{Ready}), lifting the peg to $z = 0.6085\text{ m}$ and placing it across a $0.3638\text{ m}$ workspace transfer.
 
 \begin{table}[t]
 \centering
-\caption{Full-Body 10-Capsule Panda Witness Geometry}
-\label{tab:capsules}
-\begin{tabular}{lcc}
+\caption{ROS~2 Real-Time Topic \& Service Interfaces}
+\label{tab:ros_api}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llc}
 \toprule
-\textbf{Capsule Witness Point} & \textbf{Active Joints} & \textbf{Bounding Radius (m)} \\
+\textbf{Topic / Service} & \textbf{Message Type} & \textbf{Rate} \\
 \midrule
-\texttt{panda\_link2\_mid}, \texttt{panda\_link3} & $q_1\text{--}q_3$ & 0.058, 0.060 \\
-\texttt{panda\_link4}, \texttt{link4\_low}, \texttt{link4\_mid} & $q_1\text{--}q_4$ & 0.065, 0.062, 0.060 \\
-\texttt{panda\_link5}, \texttt{panda\_link6}, \texttt{panda\_link7} & $q_1\text{--}q_7$ & 0.058, 0.055, 0.055 \\
-\texttt{panda\_hand}, \texttt{panda\_tcp} & $q_1\text{--}q_7$ & 0.070, 0.050 \\
+\texttt{/joint\_states} & \texttt{sensor\_msgs/JointState} & 100 Hz \\
+\texttt{/wrist\_camera/image} & \texttt{sensor\_msgs/Image} & 15 Hz \\
+\texttt{/diff\_moveit/peg\_pose} & \texttt{geometry\_msgs/PoseStamped} & 100 Hz \\
+\texttt{/diff\_moveit/trajectory\_chunk} & \texttt{diff\_moveit\_msgs/TrajectoryChunk} & 30 Hz \\
+\texttt{/diff\_moveit/dynamic\_obstacle} & \texttt{diff\_moveit\_msgs/DynamicObstacleState} & 50 Hz \\
+\texttt{/diff\_moveit/safe\_joint\_velocities} & \texttt{std\_msgs/Float64MultiArray} & 500 Hz \\
+\texttt{/diff\_moveit/barrier\_telemetry} & \texttt{diff\_moveit\_msgs/BarrierTelemetry} & 500 Hz \\
+\texttt{/diff\_moveit/toggle\_safety\_filter} & \texttt{diff\_moveit\_msgs/ToggleSafetyFilter} & Srv \\
+\texttt{/diff\_moveit/reset\_environment} & \texttt{diff\_moveit\_msgs/ResetEnvironment} & Srv \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
-
-\section{Related Work}
-\textbf{Generative Action-Chunking Policies:} Diffusion Policy \cite{chi2023diffusionpolicy} and Action-Chunking Transformers \cite{zhao2023act} model multimodal manipulation distributions over receding horizons, yet commit open-loop between denoising cycles. Constrained sampling approaches guide diffusion gradients at $10\text{--}30\text{ Hz}$, which cannot react to $500\text{ Hz}$ dynamic intrusions.
-
-\textbf{Control Barrier Functions in Manipulation:} Zeroing CBFs certify set invariance via convex QPs. Prior manipulator CBF works typically assume static analytical spheres; Diff-MoveIt bridges live MoveIt 2 \texttt{/planning\_scene} Box/Cylinder/Sphere primitives and dynamic obstacles with full-body 10-capsule Panda kinematics (Table \ref{tab:capsules}) at $500\text{ Hz}$.
-
-\section{Experimental Evaluation}
-We evaluate Diff-MoveIt against three baselines across three scenarios in MuJoCo (50 trials per scenario per method, 600 total physics runs; $N_{\text{valid}}=145$ for Vanilla DP due to initial node spin-up, $N_{\text{valid}}=150$ for all others):
-1) \textit{Static Narrow Cluttered Passage}, 2) \textit{Dynamic Cross-Workspace Obstacle ($0.5\text{ m/s}$)}, and 3) \textit{Human Co-Worker Intrusion}.
-
-As detailed in Tables \ref{tab:results}, \ref{tab:ablation}, and \ref{tab:scenarios}, Diff-MoveIt achieves a \textbf{0.0\% collision rate} and \textbf{100.0\% recovery rate} with a measured maximum QP solve time of \textbf{1.8524 ms} (strictly below the $2.0\text{ ms}$ $500\text{ Hz}$ deadline) while maintaining \textbf{+0.0290 m} minimum surface clearance ($0.0684 \pm 0.0221\text{ m}$ mean) across all 10 full-body capsule witness points ($58\times$ higher minimum clearance than RH-DP at $+0.0005\text{ m}$ and $16\times$ higher than OMPL at $+0.0018\text{ m}$), alongside the lowest mean trajectory jerk ($2007.1\text{ rad/s}^3$). Two-sided Mann-Whitney U tests confirm highly significant clearance improvements over Vanilla DP ($p = 1.49 \times 10^{-8}$), RH-DP ($p = 1.46 \times 10^{-9}$), and MoveIt 2 OMPL ($p = 5.03 \times 10^{-9}$). Across all 8 CBF ablation configurations ($\gamma \in \{4,8,12,20\}$, $d_{\text{safe}} \in \{0.04,0.08\}\text{ m}$), zero collisions occurred and max QP latency remained $\le 0.3950\text{ ms}$. Furthermore, end-to-end visual+goal DDIM-4 validation on 1,200 held-out MuJoCo \texttt{wrist\_cam} RGB+state samples achieves $0.03657\text{ (rad/s)}^2$ MSE ($0.14294\text{ rad/s}$ MAE) at $25.18\text{ ms}$ single-sample inference latency, and closed-loop 5-phase rigid-body pick-and-place physically grasps, lifts ($z = 0.6085\text{ m}$), and transfers the workpiece peg ($0.3638\text{ m}$ displacement) with live \texttt{wrist\_cam} feedback.
 
 \section{Limitations \& Conclusion}
-In closed-loop execution, the $30\text{ Hz}$ policy blends the visual DDIM-4 output with a Jacobian residual term to guarantee sub-3 cm grasp precision during peg-in-hole insertion; scaling the visual backbone and demonstration corpus for pure zero-residual neural convergence is left for future work. Overall, Diff-MoveIt establishes a rigorous, real-time bridge between generative diffusion policies and $500\text{ Hz}$ kinematic safety certification in ROS 2.
+While Diff-MoveIt certifies $500\text{ Hz}$ safety across 600 trials, two practical limitations remain: (1) in closed-loop peg-in-hole grasping, the $30\text{ Hz}$ policy blends the visual DDIM-4 prediction with a Jacobian residual term (\texttt{pure\_ddim:=false}) because pure zero-residual DDIM-4 stalled $\sim 20\text{ cm}$ short of the bin; scaling to larger visual backbones (e.g., ResNet-18) and denser demonstration corpora is left for future work; and (2) simulation evaluation was conducted in MuJoCo $500\text{ Hz}$ with analytical \texttt{/planning\_scene} primitives rather than full voxel OctoMap point clouds.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/live_barrier_telemetry_trace.png}
+\caption{Measured live closed-loop \texttt{BarrierTelemetry} trace showing continuous safety margin $h(q) \ge 0$, active perturbation $\|\Delta u\|_2$ during obstacle approach, and sub-millisecond QP solve times.}
+\label{fig:live_trace}
+\end{figure}
+
+\subsection{Future Work: Sim-to-Real Hardware Transfer}
+Because \texttt{diff\_moveit\_controller} implements the standard \texttt{controller\_interface::ControllerInterface} for \texttt{ros2\_control} alongside the topic-based \texttt{safety\_filter\_node}, transitioning from MuJoCo to a physical Franka Emika Panda arm requires only swapping the hardware interface plugin (\texttt{franka\_hardware}) and streaming live Intel RealSense D435i RGB-D frames into \texttt{/wrist\_camera/image} and MoveIt~2's \texttt{/planning\_scene}. Future work will evaluate physical human-robot handovers at $1\text{ kHz}$ FCI torque/velocity control.
+
+Overall, Diff-MoveIt establishes a rigorous, hard real-time bridge between generative visuomotor diffusion policies and classical kinematic safety certification in ROS 2, achieving zero collisions, lowest trajectory jerk, and statistically significant clearance margins at $500\text{ Hz}$.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

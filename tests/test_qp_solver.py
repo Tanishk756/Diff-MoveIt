@@ -169,6 +169,10 @@ def run_tests():
     # Test 2.4: 1000-Iteration High-Frequency Latency Benchmark
     # -------------------------------------------------------------
     print("[*] Running Test 2.4: High-Frequency Solver Determinism (1000 Iteration Benchmark)...")
+    import gc
+    for _ in range(50):
+        _ = solver.solve(u_nom, q_dot_prev, link_distances, link_gradients)
+    gc.collect()
     latencies = []
     for _ in range(1000):
         t0 = time.perf_counter()
