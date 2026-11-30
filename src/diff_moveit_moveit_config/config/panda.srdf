@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="panda">
+  <!-- Planning Groups -->
+  <group name="panda_arm">
+    <chain base_link="panda_link0" tip_link="panda_tcp"/>
+  </group>
+  <group name="hand">
+    <link name="panda_hand"/>
+    <link name="panda_leftfinger"/>
+    <link name="panda_rightfinger"/>
+    <link name="panda_tcp"/>
+  </group>
+
+  <!-- Group States (Named poses) -->
+  <group_state name="ready" group="panda_arm">
+    <joint name="panda_joint1" value="0.0"/>
+    <joint name="panda_joint2" value="-0.785"/>
+    <joint name="panda_joint3" value="0.0"/>
+    <joint name="panda_joint4" value="-2.356"/>
+    <joint name="panda_joint5" value="0.0"/>
+    <joint name="panda_joint6" value="1.571"/>
+    <joint name="panda_joint7" value="0.785"/>
+  </group_state>
+
+  <!-- End Effector -->
+  <end_effector name="panda_hand_ee" parent_link="panda_tcp" group="hand" parent_group="panda_arm"/>
+
+  <!-- Disable Collisions for adjacent links -->
+  <disable_collisions link1="panda_link0" link2="panda_link1" reason="Adjacent"/>
+  <disable_collisions link1="panda_link1" link2="panda_link2" reason="Adjacent"/>
+  <disable_collisions link1="panda_link2" link2="panda_link3" reason="Adjacent"/>
+  <disable_collisions link1="panda_link3" link2="panda_link4" reason="Adjacent"/>
+  <disable_collisions link1="panda_link4" link2="panda_link5" reason="Adjacent"/>
+  <disable_collisions link1="panda_link5" link2="panda_link6" reason="Adjacent"/>
+  <disable_collisions link1="panda_link6" link2="panda_link7" reason="Adjacent"/>
+  <disable_collisions link1="panda_link7" link2="panda_hand" reason="Adjacent"/>
+  <disable_collisions link1="panda_hand" link2="panda_leftfinger" reason="Adjacent"/>
+  <disable_collisions link1="panda_hand" link2="panda_rightfinger" reason="Adjacent"/>
+  <disable_collisions link1="panda_leftfinger" link2="panda_rightfinger" reason="Never"/>
+  <disable_collisions link1="panda_hand" link2="wrist_camera_link" reason="Adjacent"/>
+</robot>

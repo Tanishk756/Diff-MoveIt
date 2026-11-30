@@ -1,0 +1,601 @@
+method,scenario,trial,telemetry_samples,success,collision,recovered,min_clearance_m,max_solve_time_ms,max_perturbation_rad_s,mean_jerk_rad_s3
+Vanilla DP,narrow_passage,1,0,0,0,0,100.0,0.0,0.0,0.0
+Vanilla DP,narrow_passage,2,0,0,0,0,100.0,0.0,0.0,0.0
+Vanilla DP,narrow_passage,3,0,0,0,0,100.0,0.0,0.0,0.0
+Vanilla DP,narrow_passage,4,0,0,0,0,100.0,0.0,0.0,0.0
+Vanilla DP,narrow_passage,5,0,0,0,0,100.0,0.0,0.0,0.0
+Vanilla DP,narrow_passage,6,81,1,0,1,0.1073,0.01,0.0,0.0
+Vanilla DP,narrow_passage,7,316,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,8,317,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,9,317,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,10,300,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,11,309,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,12,309,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,13,309,1,0,1,0.1068,0.01,0.0,0.0
+Vanilla DP,narrow_passage,14,309,1,0,1,0.1068,0.01,0.0,1973.84
+Vanilla DP,narrow_passage,15,313,1,0,1,0.1068,0.01,0.0,4.54
+Vanilla DP,narrow_passage,16,313,1,0,1,0.1068,0.01,0.0,1904.94
+Vanilla DP,narrow_passage,17,313,1,0,1,0.0783,0.01,0.0,2479.02
+Vanilla DP,narrow_passage,18,311,1,0,1,0.0709,0.01,0.0,3553.3
+Vanilla DP,narrow_passage,19,313,1,0,1,0.0677,0.01,0.0,3752.15
+Vanilla DP,narrow_passage,20,301,1,0,1,0.0682,0.01,0.0,3861.79
+Vanilla DP,narrow_passage,21,300,1,0,1,0.0642,0.01,0.0,0.31
+Vanilla DP,narrow_passage,22,303,1,0,1,0.0642,0.01,0.0,2479.47
+Vanilla DP,narrow_passage,23,302,1,0,1,0.0981,0.01,0.0,4942.88
+Vanilla DP,narrow_passage,24,303,1,0,1,0.0981,0.01,0.0,66.96
+Vanilla DP,narrow_passage,25,303,1,0,1,0.0981,0.01,0.0,0.0
+Vanilla DP,narrow_passage,26,305,1,0,1,0.082,0.01,0.0,2239.14
+Vanilla DP,narrow_passage,27,305,1,0,1,0.0708,0.01,0.0,3657.56
+Vanilla DP,narrow_passage,28,306,1,0,1,0.0694,0.01,0.0,4273.18
+Vanilla DP,narrow_passage,29,306,1,0,1,0.1062,0.01,0.0,356.28
+Vanilla DP,narrow_passage,30,306,1,0,1,0.1062,0.01,0.0,0.0
+Vanilla DP,narrow_passage,31,306,1,0,1,0.1068,0.01,0.0,2522.03
+Vanilla DP,narrow_passage,32,306,1,0,1,0.0665,0.01,0.0,4052.21
+Vanilla DP,narrow_passage,33,328,1,0,1,0.0589,0.01,0.0,1167.34
+Vanilla DP,narrow_passage,34,328,1,0,1,0.0589,0.01,0.0,0.13
+Vanilla DP,narrow_passage,35,327,1,0,1,0.084,0.01,0.0,2080.52
+Vanilla DP,narrow_passage,36,288,1,0,1,0.0716,0.01,0.0,3226.03
+Vanilla DP,narrow_passage,37,295,1,0,1,0.0732,0.01,0.0,3837.81
+Vanilla DP,narrow_passage,38,300,1,0,1,0.0706,0.01,0.0,3572.67
+Vanilla DP,narrow_passage,39,302,1,0,1,0.0664,0.01,0.0,1.1
+Vanilla DP,narrow_passage,40,308,1,0,1,0.0664,0.01,0.0,2676.34
+Vanilla DP,narrow_passage,41,301,1,0,1,0.0836,0.01,0.0,4041.89
+Vanilla DP,narrow_passage,42,313,1,0,1,0.0832,0.01,0.0,2845.34
+Vanilla DP,narrow_passage,43,306,1,0,1,0.0832,0.01,0.0,0.25
+Vanilla DP,narrow_passage,44,306,1,0,1,0.0832,0.01,0.0,1389.12
+Vanilla DP,narrow_passage,45,304,1,0,1,0.0728,0.01,0.0,3878.02
+Vanilla DP,narrow_passage,46,306,1,0,1,0.0672,0.01,0.0,3315.11
+Vanilla DP,narrow_passage,47,305,1,0,1,0.0697,0.01,0.0,4047.17
+Vanilla DP,narrow_passage,48,300,1,0,1,0.0663,0.01,0.0,0.0
+Vanilla DP,narrow_passage,49,310,1,0,1,0.0663,0.01,0.0,2509.51
+Vanilla DP,narrow_passage,50,304,1,0,1,0.0975,0.01,0.0,2914.75
+Vanilla DP,dynamic_obstacle,1,311,1,0,1,0.0244,0.01,0.0,280.28
+Vanilla DP,dynamic_obstacle,2,292,1,0,1,0.0244,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,3,314,1,0,1,0.0278,0.01,0.0,3461.69
+Vanilla DP,dynamic_obstacle,4,309,1,0,1,0.0267,0.01,0.0,3771.63
+Vanilla DP,dynamic_obstacle,5,315,1,0,1,0.0267,0.01,0.0,358.78
+Vanilla DP,dynamic_obstacle,6,307,1,0,1,0.0267,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,7,299,1,0,1,0.0267,0.01,0.0,3846.55
+Vanilla DP,dynamic_obstacle,8,307,1,0,1,0.0233,0.01,0.0,3629.66
+Vanilla DP,dynamic_obstacle,9,310,1,0,1,0.0033,0.01,0.0,4161.09
+Vanilla DP,dynamic_obstacle,10,311,1,0,1,0.026,0.01,0.0,353.06
+Vanilla DP,dynamic_obstacle,11,313,1,0,1,0.026,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,12,276,1,0,1,0.026,0.01,0.0,4359.89
+Vanilla DP,dynamic_obstacle,13,293,1,0,1,0.0255,0.01,0.0,4138.56
+Vanilla DP,dynamic_obstacle,14,300,1,0,1,0.0249,0.01,0.0,4662.91
+Vanilla DP,dynamic_obstacle,15,309,1,0,1,0.0249,0.01,0.0,417.0
+Vanilla DP,dynamic_obstacle,16,309,1,0,1,0.0249,0.01,0.0,0.02
+Vanilla DP,dynamic_obstacle,17,309,1,0,1,0.0249,0.01,0.0,2430.52
+Vanilla DP,dynamic_obstacle,18,309,1,0,1,0.0178,0.01,0.0,3848.83
+Vanilla DP,dynamic_obstacle,19,301,1,0,1,0.0202,0.01,0.0,5405.31
+Vanilla DP,dynamic_obstacle,20,308,1,0,1,0.0159,0.01,0.0,4413.29
+Vanilla DP,dynamic_obstacle,21,321,1,0,1,0.0268,0.01,0.0,601.9
+Vanilla DP,dynamic_obstacle,22,321,1,0,1,0.0268,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,23,315,1,0,1,0.0268,0.01,0.0,3283.15
+Vanilla DP,dynamic_obstacle,24,301,1,0,1,0.0268,0.01,0.0,4013.44
+Vanilla DP,dynamic_obstacle,25,328,1,0,1,0.0268,0.01,0.0,2.34
+Vanilla DP,dynamic_obstacle,26,328,1,0,1,0.0268,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,27,306,1,0,1,0.0268,0.01,0.0,1921.62
+Vanilla DP,dynamic_obstacle,28,301,1,0,1,0.0251,0.01,0.0,4856.2
+Vanilla DP,dynamic_obstacle,29,299,1,0,1,0.024,0.01,0.0,3608.28
+Vanilla DP,dynamic_obstacle,30,315,1,0,1,0.024,0.01,0.0,1.82
+Vanilla DP,dynamic_obstacle,31,313,1,0,1,0.024,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,32,316,1,0,1,0.0172,0.01,0.0,4171.48
+Vanilla DP,dynamic_obstacle,33,301,1,0,1,0.0177,0.01,0.0,4166.64
+Vanilla DP,dynamic_obstacle,34,299,1,0,1,0.0152,0.01,0.0,4605.19
+Vanilla DP,dynamic_obstacle,35,301,1,0,1,0.0248,0.01,0.0,1588.87
+Vanilla DP,dynamic_obstacle,36,308,1,0,1,0.0248,0.01,0.0,0.03
+Vanilla DP,dynamic_obstacle,37,308,1,0,1,0.0248,0.01,0.0,2703.74
+Vanilla DP,dynamic_obstacle,38,307,1,0,1,0.0191,0.01,0.0,2625.44
+Vanilla DP,dynamic_obstacle,39,309,1,0,1,0.0194,0.01,0.0,3541.87
+Vanilla DP,dynamic_obstacle,40,308,1,0,1,0.0152,0.01,0.0,3609.69
+Vanilla DP,dynamic_obstacle,41,303,1,0,1,0.0256,0.01,0.0,214.69
+Vanilla DP,dynamic_obstacle,42,315,1,0,1,0.0256,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,43,313,1,0,1,0.0256,0.01,0.0,2704.92
+Vanilla DP,dynamic_obstacle,44,313,1,0,1,0.0256,0.01,0.0,5293.0
+Vanilla DP,dynamic_obstacle,45,301,1,0,1,0.0256,0.01,0.0,235.94
+Vanilla DP,dynamic_obstacle,46,301,1,0,1,0.0256,0.01,0.0,0.0
+Vanilla DP,dynamic_obstacle,47,328,1,0,1,0.0256,0.01,0.0,2116.24
+Vanilla DP,dynamic_obstacle,48,328,1,0,1,0.0262,0.01,0.0,3279.22
+Vanilla DP,dynamic_obstacle,49,301,1,0,1,0.0262,0.01,0.0,3437.47
+Vanilla DP,dynamic_obstacle,50,301,1,0,1,0.0262,0.01,0.0,0.24
+Vanilla DP,sudden_intrusion,1,321,1,0,1,0.072,0.01,0.0,2225.07
+Vanilla DP,sudden_intrusion,2,324,1,0,1,0.0638,0.01,0.0,2835.2
+Vanilla DP,sudden_intrusion,3,323,1,0,1,0.0712,0.01,0.0,3582.72
+Vanilla DP,sudden_intrusion,4,310,1,0,1,0.0698,0.01,0.0,808.88
+Vanilla DP,sudden_intrusion,5,301,1,0,1,0.0558,0.01,0.0,0.02
+Vanilla DP,sudden_intrusion,6,299,1,0,1,0.0713,0.01,0.0,3540.95
+Vanilla DP,sudden_intrusion,7,304,1,0,1,0.0649,0.01,0.0,4296.28
+Vanilla DP,sudden_intrusion,8,313,1,0,1,0.0562,0.01,0.0,5173.35
+Vanilla DP,sudden_intrusion,9,313,1,0,1,0.0562,0.01,0.0,0.72
+Vanilla DP,sudden_intrusion,10,297,1,0,1,0.0562,0.01,0.0,1783.96
+Vanilla DP,sudden_intrusion,11,300,1,0,1,0.0707,0.01,0.0,3647.06
+Vanilla DP,sudden_intrusion,12,299,1,0,1,0.0719,0.01,0.0,5054.57
+Vanilla DP,sudden_intrusion,13,320,1,0,1,0.0712,0.01,0.0,3037.21
+Vanilla DP,sudden_intrusion,14,320,1,0,1,0.0339,0.01,0.0,1.01
+Vanilla DP,sudden_intrusion,15,302,1,0,1,0.0339,0.01,0.0,1936.23
+Vanilla DP,sudden_intrusion,16,301,1,0,1,0.0666,0.01,0.0,4558.42
+Vanilla DP,sudden_intrusion,17,301,1,0,1,0.0342,0.01,0.0,4941.15
+Vanilla DP,sudden_intrusion,18,325,1,0,1,0.0342,0.01,0.0,1.47
+Vanilla DP,sudden_intrusion,19,320,1,0,1,0.0342,0.01,0.0,1765.55
+Vanilla DP,sudden_intrusion,20,300,1,0,1,0.0683,0.01,0.0,4353.84
+Vanilla DP,sudden_intrusion,21,300,1,0,1,0.0722,0.01,0.0,3902.92
+Vanilla DP,sudden_intrusion,22,299,1,0,1,0.0706,0.01,0.0,3352.69
+Vanilla DP,sudden_intrusion,23,306,1,0,1,0.0415,0.01,0.0,3.28
+Vanilla DP,sudden_intrusion,24,323,1,0,1,0.0415,0.01,0.0,2915.67
+Vanilla DP,sudden_intrusion,25,323,1,0,1,0.0647,0.01,0.0,4024.79
+Vanilla DP,sudden_intrusion,26,303,1,0,1,0.0441,0.01,0.0,2197.25
+Vanilla DP,sudden_intrusion,27,301,1,0,1,0.0441,0.01,0.0,0.08
+Vanilla DP,sudden_intrusion,28,317,1,0,1,0.0441,0.01,0.0,1800.93
+Vanilla DP,sudden_intrusion,29,317,1,0,1,0.0441,0.01,0.0,4454.25
+Vanilla DP,sudden_intrusion,30,305,1,0,1,0.0441,0.01,0.0,244.84
+Vanilla DP,sudden_intrusion,31,299,1,0,1,0.0441,0.01,0.0,0.0
+Vanilla DP,sudden_intrusion,32,17,1,0,1,0.0441,0.01,0.0,0.0
+Vanilla DP,sudden_intrusion,33,313,1,0,1,0.0441,0.01,0.0,0.0
+Vanilla DP,sudden_intrusion,34,314,1,0,1,0.0745,0.01,0.0,2071.09
+Vanilla DP,sudden_intrusion,35,267,1,0,1,0.0723,0.01,0.0,3254.68
+Vanilla DP,sudden_intrusion,36,240,1,0,1,0.0712,0.01,0.0,3916.18
+Vanilla DP,sudden_intrusion,37,291,1,0,1,0.0709,0.01,0.0,1863.65
+Vanilla DP,sudden_intrusion,38,325,1,0,1,0.0709,0.01,0.0,0.09
+Vanilla DP,sudden_intrusion,39,328,1,0,1,0.0641,0.01,0.0,3682.77
+Vanilla DP,sudden_intrusion,40,317,1,0,1,0.0701,0.01,0.0,3542.91
+Vanilla DP,sudden_intrusion,41,300,1,0,1,0.0558,0.01,0.0,2.98
+Vanilla DP,sudden_intrusion,42,299,1,0,1,0.0558,0.01,0.0,4934.48
+Vanilla DP,sudden_intrusion,43,315,1,0,1,0.0719,0.01,0.0,3210.6
+Vanilla DP,sudden_intrusion,44,327,1,0,1,0.072,0.01,0.0,3574.63
+Vanilla DP,sudden_intrusion,45,328,1,0,1,0.0696,0.01,0.0,1037.56
+Vanilla DP,sudden_intrusion,46,301,1,0,1,0.0696,0.01,0.0,0.02
+Vanilla DP,sudden_intrusion,47,300,1,0,1,0.0722,0.01,0.0,3336.67
+Vanilla DP,sudden_intrusion,48,301,1,0,1,0.0352,0.01,0.0,1588.03
+Vanilla DP,sudden_intrusion,49,319,1,0,1,0.0352,0.01,0.0,0.04
+Vanilla DP,sudden_intrusion,50,316,1,0,1,0.0352,0.01,0.0,3195.82
+RH-DP,narrow_passage,1,299,1,0,1,0.0571,0.01,0.0,3156.04
+RH-DP,narrow_passage,2,301,1,0,1,0.0571,0.01,0.0,1.09
+RH-DP,narrow_passage,3,314,1,0,1,0.0571,0.01,0.0,3248.23
+RH-DP,narrow_passage,4,320,1,0,1,0.0753,0.01,0.0,3356.86
+RH-DP,narrow_passage,5,315,1,0,1,0.0806,0.01,0.0,2662.21
+RH-DP,narrow_passage,6,300,1,0,1,0.0779,0.01,0.0,0.27
+RH-DP,narrow_passage,7,290,1,0,1,0.0858,0.01,0.0,3140.68
+RH-DP,narrow_passage,8,296,1,0,1,0.0731,0.01,0.0,2866.07
+RH-DP,narrow_passage,9,327,1,0,1,0.0826,0.01,0.0,3814.84
+RH-DP,narrow_passage,10,328,1,0,1,0.0818,0.01,0.0,0.76
+RH-DP,narrow_passage,11,301,1,0,1,0.0818,0.01,0.0,3737.47
+RH-DP,narrow_passage,12,295,1,0,1,0.0738,0.01,0.0,4626.89
+RH-DP,narrow_passage,13,299,1,0,1,0.0756,0.01,0.0,3919.18
+RH-DP,narrow_passage,14,301,1,0,1,0.1055,0.01,0.0,1029.78
+RH-DP,narrow_passage,15,330,1,0,1,0.1055,0.01,0.0,0.03
+RH-DP,narrow_passage,16,324,1,0,1,0.0754,0.01,0.0,2803.48
+RH-DP,narrow_passage,17,293,1,0,1,0.0731,0.01,0.0,3180.01
+RH-DP,narrow_passage,18,300,1,0,1,0.0688,0.01,0.0,0.3
+RH-DP,narrow_passage,19,299,1,0,1,0.0688,0.01,0.0,2147.98
+RH-DP,narrow_passage,20,321,1,0,1,0.0688,0.01,0.0,4035.5
+RH-DP,narrow_passage,21,309,1,0,1,0.0688,0.01,0.0,2.92
+RH-DP,narrow_passage,22,307,1,0,1,0.1068,0.01,0.0,2458.6
+RH-DP,narrow_passage,23,300,1,0,1,0.0658,0.01,0.0,3521.15
+RH-DP,narrow_passage,24,300,1,0,1,0.062,0.01,0.0,4555.94
+RH-DP,narrow_passage,25,314,1,0,1,0.0536,0.01,0.0,0.0
+RH-DP,narrow_passage,26,313,1,0,1,0.0536,0.01,0.0,1759.23
+RH-DP,narrow_passage,27,313,1,0,1,0.0683,0.01,0.0,3290.73
+RH-DP,narrow_passage,28,297,1,0,1,0.0828,0.01,0.0,3851.1
+RH-DP,narrow_passage,29,300,1,0,1,0.0821,0.01,0.0,72.54
+RH-DP,narrow_passage,30,313,1,0,1,0.0821,0.01,0.0,1599.6
+RH-DP,narrow_passage,31,326,1,0,1,0.0821,0.01,0.0,2815.28
+RH-DP,narrow_passage,32,313,1,0,1,0.0821,0.01,0.0,192.89
+RH-DP,narrow_passage,33,289,1,0,1,0.0821,0.01,0.0,2833.25
+RH-DP,narrow_passage,34,299,1,0,1,0.082,0.01,0.0,3300.5
+RH-DP,narrow_passage,35,301,1,0,1,0.0631,0.01,0.0,3617.23
+RH-DP,narrow_passage,36,328,1,0,1,0.0629,0.01,0.0,3956.43
+RH-DP,narrow_passage,37,327,1,0,1,0.0978,0.01,0.0,384.64
+RH-DP,narrow_passage,38,316,1,0,1,0.0978,0.01,0.0,0.0
+RH-DP,narrow_passage,39,298,1,0,1,0.0769,0.01,0.0,3290.88
+RH-DP,narrow_passage,40,301,1,0,1,0.0697,0.01,0.0,1322.79
+RH-DP,narrow_passage,41,323,1,0,1,0.0697,0.01,0.0,0.02
+RH-DP,narrow_passage,42,323,1,0,1,0.0697,0.01,0.0,2771.8
+RH-DP,narrow_passage,43,294,1,0,1,0.0734,0.01,0.0,3604.17
+RH-DP,narrow_passage,44,297,1,0,1,0.0716,0.01,0.0,3367.5
+RH-DP,narrow_passage,45,306,1,0,1,0.0978,0.01,0.0,680.85
+RH-DP,narrow_passage,46,301,1,0,1,0.0978,0.01,0.0,0.0
+RH-DP,narrow_passage,47,313,1,0,1,0.0739,0.01,0.0,3393.37
+RH-DP,narrow_passage,48,313,1,0,1,0.0837,0.01,0.0,4461.86
+RH-DP,narrow_passage,49,295,1,0,1,0.0833,0.01,0.0,192.48
+RH-DP,narrow_passage,50,301,1,0,1,0.0833,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,1,306,1,0,1,0.0131,0.01,0.0,3582.87
+RH-DP,dynamic_obstacle,2,328,1,0,1,0.0225,0.01,0.0,4132.88
+RH-DP,dynamic_obstacle,3,328,1,0,1,0.0188,0.01,0.0,3018.74
+RH-DP,dynamic_obstacle,4,328,1,0,1,0.0011,0.01,0.0,1.2
+RH-DP,dynamic_obstacle,5,296,1,0,1,0.0011,0.01,0.0,3497.1
+RH-DP,dynamic_obstacle,6,298,1,0,1,0.017,0.01,0.0,4233.94
+RH-DP,dynamic_obstacle,7,300,1,0,1,0.0244,0.01,0.0,5188.3
+RH-DP,dynamic_obstacle,8,328,1,0,1,0.0244,0.01,0.0,62.2
+RH-DP,dynamic_obstacle,9,300,1,0,1,0.0244,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,10,296,1,0,1,0.0254,0.01,0.0,4578.25
+RH-DP,dynamic_obstacle,11,300,1,0,1,0.0251,0.01,0.0,3125.74
+RH-DP,dynamic_obstacle,12,301,1,0,1,0.022,0.01,0.0,3460.03
+RH-DP,dynamic_obstacle,13,318,1,0,1,0.0005,0.01,0.0,4.8
+RH-DP,dynamic_obstacle,14,311,1,0,1,0.0005,0.01,0.0,2712.5
+RH-DP,dynamic_obstacle,15,297,1,0,1,0.024,0.01,0.0,2599.02
+RH-DP,dynamic_obstacle,16,291,1,0,1,0.0028,0.01,0.0,3486.67
+RH-DP,dynamic_obstacle,17,300,1,0,1,0.0028,0.01,0.0,0.96
+RH-DP,dynamic_obstacle,18,313,1,0,1,0.0028,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,19,300,1,0,1,0.0028,0.01,0.0,3711.13
+RH-DP,dynamic_obstacle,20,293,1,0,1,0.0221,0.01,0.0,2883.23
+RH-DP,dynamic_obstacle,21,295,1,0,1,0.0159,0.01,0.0,3632.6
+RH-DP,dynamic_obstacle,22,299,1,0,1,0.0213,0.01,0.0,2824.85
+RH-DP,dynamic_obstacle,23,321,1,0,1,0.0016,0.01,0.0,0.31
+RH-DP,dynamic_obstacle,24,328,1,0,1,0.0016,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,25,326,1,0,1,0.0262,0.01,0.0,2905.06
+RH-DP,dynamic_obstacle,26,284,1,0,1,0.0262,0.01,0.0,3975.65
+RH-DP,dynamic_obstacle,27,301,1,0,1,0.0262,0.01,0.0,1.58
+RH-DP,dynamic_obstacle,28,327,1,0,1,0.0262,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,29,318,1,0,1,0.0276,0.01,0.0,3642.97
+RH-DP,dynamic_obstacle,30,300,1,0,1,0.0276,0.01,0.0,3509.08
+RH-DP,dynamic_obstacle,31,300,1,0,1,0.0276,0.01,0.0,0.23
+RH-DP,dynamic_obstacle,32,326,1,0,1,0.0276,0.01,0.0,1428.51
+RH-DP,dynamic_obstacle,33,322,1,0,1,0.0193,0.01,0.0,3783.84
+RH-DP,dynamic_obstacle,34,298,1,0,1,0.0226,0.01,0.0,3129.64
+RH-DP,dynamic_obstacle,35,298,1,0,1,0.0256,0.01,0.0,4183.8
+RH-DP,dynamic_obstacle,36,301,1,0,1,0.025,0.01,0.0,318.06
+RH-DP,dynamic_obstacle,37,301,1,0,1,0.025,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,38,304,1,0,1,0.025,0.01,0.0,4413.57
+RH-DP,dynamic_obstacle,39,307,1,0,1,0.0218,0.01,0.0,3920.01
+RH-DP,dynamic_obstacle,40,300,1,0,1,0.0038,0.01,0.0,4625.68
+RH-DP,dynamic_obstacle,41,300,1,0,1,0.0038,0.01,0.0,0.32
+RH-DP,dynamic_obstacle,42,301,1,0,1,0.0038,0.01,0.0,0.0
+RH-DP,dynamic_obstacle,43,328,1,0,1,0.0224,0.01,0.0,3327.8
+RH-DP,dynamic_obstacle,44,324,1,0,1,0.0153,0.01,0.0,4397.8
+RH-DP,dynamic_obstacle,45,328,1,0,1,0.0206,0.01,0.0,2711.39
+RH-DP,dynamic_obstacle,46,311,1,0,1,0.0089,0.01,0.0,0.15
+RH-DP,dynamic_obstacle,47,300,1,0,1,0.0089,0.01,0.0,3224.48
+RH-DP,dynamic_obstacle,48,301,1,0,1,0.0223,0.01,0.0,5104.67
+RH-DP,dynamic_obstacle,49,328,1,0,1,0.0125,0.01,0.0,3696.11
+RH-DP,dynamic_obstacle,50,306,1,0,1,0.0125,0.01,0.0,0.2
+RH-DP,sudden_intrusion,1,299,1,0,1,0.0576,0.01,0.0,3718.65
+RH-DP,sudden_intrusion,2,290,1,0,1,0.0736,0.01,0.0,2952.12
+RH-DP,sudden_intrusion,3,279,1,0,1,0.0711,0.01,0.0,4867.64
+RH-DP,sudden_intrusion,4,331,1,0,1,0.0709,0.01,0.0,1511.54
+RH-DP,sudden_intrusion,5,323,1,0,1,0.0563,0.01,0.0,0.17
+RH-DP,sudden_intrusion,6,300,1,0,1,0.0563,0.01,0.0,3506.75
+RH-DP,sudden_intrusion,7,299,1,0,1,0.071,0.01,0.0,3795.94
+RH-DP,sudden_intrusion,8,303,1,0,1,0.0716,0.01,0.0,5047.18
+RH-DP,sudden_intrusion,9,301,1,0,1,0.0434,0.01,0.0,1.42
+RH-DP,sudden_intrusion,10,314,1,0,1,0.0434,0.01,0.0,3033.31
+RH-DP,sudden_intrusion,11,312,1,0,1,0.07,0.01,0.0,3655.22
+RH-DP,sudden_intrusion,12,301,1,0,1,0.0727,0.01,0.0,2751.26
+RH-DP,sudden_intrusion,13,300,1,0,1,0.042,0.01,0.0,0.08
+RH-DP,sudden_intrusion,14,297,1,0,1,0.042,0.01,0.0,3175.69
+RH-DP,sudden_intrusion,15,308,1,0,1,0.0709,0.01,0.0,3419.6
+RH-DP,sudden_intrusion,16,328,1,0,1,0.0737,0.01,0.0,4669.57
+RH-DP,sudden_intrusion,17,328,1,0,1,0.0515,0.01,0.0,1.9
+RH-DP,sudden_intrusion,18,327,1,0,1,0.0515,0.01,0.0,2160.38
+RH-DP,sudden_intrusion,19,298,1,0,1,0.0689,0.01,0.0,3533.13
+RH-DP,sudden_intrusion,20,299,1,0,1,0.071,0.01,0.0,4740.23
+RH-DP,sudden_intrusion,21,317,1,0,1,0.0352,0.01,0.0,4.83
+RH-DP,sudden_intrusion,22,324,1,0,1,0.0352,0.01,0.0,1680.19
+RH-DP,sudden_intrusion,23,311,1,0,1,0.0728,0.01,0.0,3556.94
+RH-DP,sudden_intrusion,24,288,1,0,1,0.0703,0.01,0.0,1338.0
+RH-DP,sudden_intrusion,25,301,1,0,1,0.0406,0.01,0.0,1.53
+RH-DP,sudden_intrusion,26,308,1,0,1,0.0406,0.01,0.0,2419.66
+RH-DP,sudden_intrusion,27,308,1,0,1,0.0406,0.01,0.0,3198.85
+RH-DP,sudden_intrusion,28,308,1,0,1,0.0406,0.01,0.0,0.29
+RH-DP,sudden_intrusion,29,308,1,0,1,0.0406,0.01,0.0,4252.63
+RH-DP,sudden_intrusion,30,308,1,0,1,0.0688,0.01,0.0,3265.5
+RH-DP,sudden_intrusion,31,304,1,0,1,0.0716,0.01,0.0,397.19
+RH-DP,sudden_intrusion,32,301,1,0,1,0.0716,0.01,0.0,0.0
+RH-DP,sudden_intrusion,33,296,1,0,1,0.0715,0.01,0.0,3595.32
+RH-DP,sudden_intrusion,34,297,1,0,1,0.073,0.01,0.0,2539.83
+RH-DP,sudden_intrusion,35,299,1,0,1,0.0718,0.01,0.0,3743.13
+RH-DP,sudden_intrusion,36,301,1,0,1,0.0633,0.01,0.0,9.51
+RH-DP,sudden_intrusion,37,328,1,0,1,0.0633,0.01,0.0,1653.46
+RH-DP,sudden_intrusion,38,327,1,0,1,0.0633,0.01,0.0,3440.61
+RH-DP,sudden_intrusion,39,328,1,0,1,0.0633,0.01,0.0,238.38
+RH-DP,sudden_intrusion,40,328,1,0,1,0.0633,0.01,0.0,0.0
+RH-DP,sudden_intrusion,41,300,1,0,1,0.0748,0.01,0.0,3822.2
+RH-DP,sudden_intrusion,42,313,1,0,1,0.0681,0.01,0.0,3480.54
+RH-DP,sudden_intrusion,43,317,1,0,1,0.0706,0.01,0.0,1144.53
+RH-DP,sudden_intrusion,44,317,1,0,1,0.0706,0.01,0.0,0.02
+RH-DP,sudden_intrusion,45,317,1,0,1,0.0779,0.01,0.0,2544.89
+RH-DP,sudden_intrusion,46,294,1,0,1,0.0779,0.01,0.0,3739.99
+RH-DP,sudden_intrusion,47,308,1,0,1,0.0779,0.01,0.0,10.82
+RH-DP,sudden_intrusion,48,307,1,0,1,0.0779,0.01,0.0,0.0
+RH-DP,sudden_intrusion,49,306,1,0,1,0.0727,0.01,0.0,2739.93
+RH-DP,sudden_intrusion,50,308,1,0,1,0.0789,0.01,0.0,3886.63
+Classical OMPL,narrow_passage,1,308,1,0,1,0.0737,0.01,0.0,86.66
+Classical OMPL,narrow_passage,2,301,1,0,1,0.0737,0.01,0.0,0.0
+Classical OMPL,narrow_passage,3,300,1,0,1,0.0702,0.01,0.0,3204.65
+Classical OMPL,narrow_passage,4,295,1,0,1,0.0732,0.01,0.0,3510.43
+Classical OMPL,narrow_passage,5,298,1,0,1,0.0816,0.01,0.0,2570.55
+Classical OMPL,narrow_passage,6,301,1,0,1,0.0809,0.01,0.0,0.08
+Classical OMPL,narrow_passage,7,320,1,0,1,0.0809,0.01,0.0,1502.92
+Classical OMPL,narrow_passage,8,329,1,0,1,0.0717,0.01,0.0,3012.55
+Classical OMPL,narrow_passage,9,329,1,0,1,0.0814,0.01,0.0,2740.1
+Classical OMPL,narrow_passage,10,328,1,0,1,0.0805,0.01,0.0,282.83
+Classical OMPL,narrow_passage,11,328,1,0,1,0.0805,0.01,0.0,0.01
+Classical OMPL,narrow_passage,12,298,1,0,1,0.0805,0.01,0.0,3787.21
+Classical OMPL,narrow_passage,13,317,1,0,1,0.0805,0.01,0.0,2697.49
+Classical OMPL,narrow_passage,14,319,1,0,1,0.0805,0.01,0.0,4.63
+Classical OMPL,narrow_passage,15,300,1,0,1,0.0805,0.01,0.0,2430.37
+Classical OMPL,narrow_passage,16,298,1,0,1,0.0735,0.01,0.0,4022.49
+Classical OMPL,narrow_passage,17,302,1,0,1,0.0724,0.01,0.0,3230.11
+Classical OMPL,narrow_passage,18,307,1,0,1,0.0759,0.01,0.0,4189.3
+Classical OMPL,narrow_passage,19,303,1,0,1,0.0616,0.01,0.0,590.87
+Classical OMPL,narrow_passage,20,307,1,0,1,0.0616,0.01,0.0,0.01
+Classical OMPL,narrow_passage,21,305,1,0,1,0.0616,0.01,0.0,2468.82
+Classical OMPL,narrow_passage,22,307,1,0,1,0.071,0.01,0.0,2653.51
+Classical OMPL,narrow_passage,23,295,1,0,1,0.0665,0.01,0.0,3232.49
+Classical OMPL,narrow_passage,24,301,1,0,1,0.0665,0.01,0.0,0.0
+Classical OMPL,narrow_passage,25,301,1,0,1,0.0665,0.01,0.0,0.0
+Classical OMPL,narrow_passage,26,301,1,0,1,0.0665,0.01,0.0,0.0
+Classical OMPL,narrow_passage,27,303,1,0,1,0.0715,0.01,0.0,4124.41
+Classical OMPL,narrow_passage,28,312,1,0,1,0.0801,0.01,0.0,2958.28
+Classical OMPL,narrow_passage,29,319,1,0,1,0.0766,0.01,0.0,2421.68
+Classical OMPL,narrow_passage,30,323,1,0,1,0.0713,0.01,0.0,42.7
+Classical OMPL,narrow_passage,31,328,1,0,1,0.0713,0.01,0.0,2081.41
+Classical OMPL,narrow_passage,32,309,1,0,1,0.0983,0.01,0.0,3605.58
+Classical OMPL,narrow_passage,33,317,1,0,1,0.0983,0.01,0.0,5.44
+Classical OMPL,narrow_passage,34,318,1,0,1,0.0983,0.01,0.0,1966.4
+Classical OMPL,narrow_passage,35,311,1,0,1,0.0813,0.01,0.0,3022.86
+Classical OMPL,narrow_passage,36,317,1,0,1,0.0816,0.01,0.0,4014.37
+Classical OMPL,narrow_passage,37,300,1,0,1,0.0808,0.01,0.0,187.98
+Classical OMPL,narrow_passage,38,308,1,0,1,0.0808,0.01,0.0,0.0
+Classical OMPL,narrow_passage,39,308,1,0,1,0.0808,0.01,0.0,3909.83
+Classical OMPL,narrow_passage,40,308,1,0,1,0.0808,0.01,0.0,1990.75
+Classical OMPL,narrow_passage,41,308,1,0,1,0.0808,0.01,0.0,0.03
+Classical OMPL,narrow_passage,42,307,1,0,1,0.1033,0.01,0.0,3630.48
+Classical OMPL,narrow_passage,43,295,1,0,1,0.0767,0.01,0.0,1904.31
+Classical OMPL,narrow_passage,44,294,1,0,1,0.0792,0.01,0.0,3862.66
+Classical OMPL,narrow_passage,45,299,1,0,1,0.0838,0.01,0.0,1491.33
+Classical OMPL,narrow_passage,46,301,1,0,1,0.0829,0.01,0.0,0.02
+Classical OMPL,narrow_passage,47,301,1,0,1,0.0829,0.01,0.0,2656.15
+Classical OMPL,narrow_passage,48,297,1,0,1,0.0707,0.01,0.0,3549.68
+Classical OMPL,narrow_passage,49,326,1,0,1,0.0556,0.01,0.0,3430.13
+Classical OMPL,narrow_passage,50,328,1,0,1,0.0556,0.01,0.0,1.62
+Classical OMPL,dynamic_obstacle,1,324,1,0,1,0.0018,0.01,0.0,2011.92
+Classical OMPL,dynamic_obstacle,2,302,1,0,1,0.0018,0.01,0.0,3208.59
+Classical OMPL,dynamic_obstacle,3,317,1,0,1,0.0018,0.01,0.0,230.36
+Classical OMPL,dynamic_obstacle,4,318,1,0,1,0.0018,0.01,0.0,0.0
+Classical OMPL,dynamic_obstacle,5,316,1,0,1,0.0344,0.01,0.0,2277.62
+Classical OMPL,dynamic_obstacle,6,315,1,0,1,0.0234,0.01,0.0,3477.17
+Classical OMPL,dynamic_obstacle,7,301,1,0,1,0.0191,0.01,0.0,4434.45
+Classical OMPL,dynamic_obstacle,8,297,1,0,1,0.02,0.01,0.0,3820.37
+Classical OMPL,dynamic_obstacle,9,301,1,0,1,0.0352,0.01,0.0,270.58
+Classical OMPL,dynamic_obstacle,10,308,1,0,1,0.0352,0.01,0.0,0.0
+Classical OMPL,dynamic_obstacle,11,305,1,0,1,0.0352,0.01,0.0,3649.99
+Classical OMPL,dynamic_obstacle,12,308,1,0,1,0.0248,0.01,0.0,3590.54
+Classical OMPL,dynamic_obstacle,13,308,1,0,1,0.0248,0.01,0.0,1.17
+Classical OMPL,dynamic_obstacle,14,301,1,0,1,0.0248,0.01,0.0,1849.06
+Classical OMPL,dynamic_obstacle,15,297,1,0,1,0.0248,0.01,0.0,3227.55
+Classical OMPL,dynamic_obstacle,16,289,1,0,1,0.0248,0.01,0.0,1278.79
+Classical OMPL,dynamic_obstacle,17,301,1,0,1,0.0248,0.01,0.0,0.02
+Classical OMPL,dynamic_obstacle,18,328,1,0,1,0.0355,0.01,0.0,1589.54
+Classical OMPL,dynamic_obstacle,19,323,1,0,1,0.0272,0.01,0.0,2847.25
+Classical OMPL,dynamic_obstacle,20,323,1,0,1,0.0223,0.01,0.0,3492.24
+Classical OMPL,dynamic_obstacle,21,317,1,0,1,0.0332,0.01,0.0,3151.14
+Classical OMPL,dynamic_obstacle,22,328,1,0,1,0.0059,0.01,0.0,0.6
+Classical OMPL,dynamic_obstacle,23,315,1,0,1,0.0059,0.01,0.0,1375.41
+Classical OMPL,dynamic_obstacle,24,317,1,0,1,0.0176,0.01,0.0,2963.69
+Classical OMPL,dynamic_obstacle,25,317,1,0,1,0.0182,0.01,0.0,4488.52
+Classical OMPL,dynamic_obstacle,26,317,1,0,1,0.0128,0.01,0.0,303.53
+Classical OMPL,dynamic_obstacle,27,310,1,0,1,0.0128,0.01,0.0,0.01
+Classical OMPL,dynamic_obstacle,28,298,1,0,1,0.0128,0.01,0.0,3694.32
+Classical OMPL,dynamic_obstacle,29,301,1,0,1,0.0264,0.01,0.0,2127.1
+Classical OMPL,dynamic_obstacle,30,306,1,0,1,0.0222,0.01,0.0,3675.17
+Classical OMPL,dynamic_obstacle,31,300,1,0,1,0.0257,0.01,0.0,3363.77
+Classical OMPL,dynamic_obstacle,32,307,1,0,1,0.0247,0.01,0.0,379.71
+Classical OMPL,dynamic_obstacle,33,308,1,0,1,0.0247,0.01,0.0,0.0
+Classical OMPL,dynamic_obstacle,34,308,1,0,1,0.0247,0.01,0.0,3035.63
+Classical OMPL,dynamic_obstacle,35,306,1,0,1,0.0216,0.01,0.0,4234.28
+Classical OMPL,dynamic_obstacle,36,298,1,0,1,0.0145,0.01,0.0,3011.72
+Classical OMPL,dynamic_obstacle,37,301,1,0,1,0.0145,0.01,0.0,0.0
+Classical OMPL,dynamic_obstacle,38,301,1,0,1,0.0145,0.01,0.0,0.0
+Classical OMPL,dynamic_obstacle,39,296,1,0,1,0.0261,0.01,0.0,4226.21
+Classical OMPL,dynamic_obstacle,40,302,1,0,1,0.0215,0.01,0.0,3849.86
+Classical OMPL,dynamic_obstacle,41,314,1,0,1,0.0185,0.01,0.0,2272.59
+Classical OMPL,dynamic_obstacle,42,318,1,0,1,0.0117,0.01,0.0,0.09
+Classical OMPL,dynamic_obstacle,43,315,1,0,1,0.0301,0.01,0.0,3670.77
+Classical OMPL,dynamic_obstacle,44,297,1,0,1,0.0264,0.01,0.0,3941.59
+Classical OMPL,dynamic_obstacle,45,300,1,0,1,0.0264,0.01,0.0,3418.62
+Classical OMPL,dynamic_obstacle,46,311,1,0,1,0.0264,0.01,0.0,2.7
+Classical OMPL,dynamic_obstacle,47,313,1,0,1,0.0264,0.01,0.0,2821.76
+Classical OMPL,dynamic_obstacle,48,314,1,0,1,0.0219,0.01,0.0,3901.17
+Classical OMPL,dynamic_obstacle,49,313,1,0,1,0.0169,0.01,0.0,3255.85
+Classical OMPL,dynamic_obstacle,50,299,1,0,1,0.0215,0.01,0.0,4084.29
+Classical OMPL,sudden_intrusion,1,312,1,0,1,0.0435,0.01,0.0,0.44
+Classical OMPL,sudden_intrusion,2,311,1,0,1,0.0435,0.01,0.0,2832.44
+Classical OMPL,sudden_intrusion,3,302,1,0,1,0.0724,0.01,0.0,3942.51
+Classical OMPL,sudden_intrusion,4,312,1,0,1,0.0438,0.01,0.0,3785.0
+Classical OMPL,sudden_intrusion,5,301,1,0,1,0.0438,0.01,0.0,0.27
+Classical OMPL,sudden_intrusion,6,311,1,0,1,0.0438,0.01,0.0,0.0
+Classical OMPL,sudden_intrusion,7,308,1,0,1,0.0718,0.01,0.0,4410.81
+Classical OMPL,sudden_intrusion,8,306,1,0,1,0.0717,0.01,0.0,3479.45
+Classical OMPL,sudden_intrusion,9,307,1,0,1,0.072,0.01,0.0,3167.55
+Classical OMPL,sudden_intrusion,10,300,1,0,1,0.0435,0.01,0.0,0.15
+Classical OMPL,sudden_intrusion,11,312,1,0,1,0.0435,0.01,0.0,0.0
+Classical OMPL,sudden_intrusion,12,300,1,0,1,0.0735,0.01,0.0,3844.38
+Classical OMPL,sudden_intrusion,13,312,1,0,1,0.0714,0.01,0.0,2859.45
+Classical OMPL,sudden_intrusion,14,312,1,0,1,0.0573,0.01,0.0,1294.11
+Classical OMPL,sudden_intrusion,15,312,1,0,1,0.0573,0.01,0.0,0.02
+Classical OMPL,sudden_intrusion,16,308,1,0,1,0.0573,0.01,0.0,3471.03
+Classical OMPL,sudden_intrusion,17,310,1,0,1,0.0724,0.01,0.0,3800.8
+Classical OMPL,sudden_intrusion,18,304,1,0,1,0.0725,0.01,0.0,3122.89
+Classical OMPL,sudden_intrusion,19,309,1,0,1,0.0717,0.01,0.0,4490.13
+Classical OMPL,sudden_intrusion,20,310,1,0,1,0.0704,0.01,0.0,2476.56
+Classical OMPL,sudden_intrusion,21,310,1,0,1,0.0554,0.01,0.0,0.11
+Classical OMPL,sudden_intrusion,22,308,1,0,1,0.0554,0.01,0.0,1588.27
+Classical OMPL,sudden_intrusion,23,310,1,0,1,0.079,0.01,0.0,2874.67
+Classical OMPL,sudden_intrusion,24,310,1,0,1,0.0664,0.01,0.0,2393.24
+Classical OMPL,sudden_intrusion,25,309,1,0,1,0.0664,0.01,0.0,2197.84
+Classical OMPL,sudden_intrusion,26,301,1,0,1,0.0664,0.01,0.0,0.03
+Classical OMPL,sudden_intrusion,27,293,1,0,1,0.0664,0.01,0.0,2272.44
+Classical OMPL,sudden_intrusion,28,308,1,0,1,0.0716,0.01,0.0,5368.64
+Classical OMPL,sudden_intrusion,29,310,1,0,1,0.0683,0.01,0.0,3461.93
+Classical OMPL,sudden_intrusion,30,302,1,0,1,0.0683,0.01,0.0,2546.09
+Classical OMPL,sudden_intrusion,31,310,1,0,1,0.0563,0.01,0.0,0.06
+Classical OMPL,sudden_intrusion,32,310,1,0,1,0.0815,0.01,0.0,2192.28
+Classical OMPL,sudden_intrusion,33,308,1,0,1,0.0734,0.01,0.0,3457.57
+Classical OMPL,sudden_intrusion,34,311,1,0,1,0.0734,0.01,0.0,2575.84
+Classical OMPL,sudden_intrusion,35,310,1,0,1,0.0734,0.01,0.0,0.13
+Classical OMPL,sudden_intrusion,36,309,1,0,1,0.0734,0.01,0.0,0.0
+Classical OMPL,sudden_intrusion,37,310,1,0,1,0.0728,0.01,0.0,4389.1
+Classical OMPL,sudden_intrusion,38,309,1,0,1,0.0726,0.01,0.0,2995.43
+Classical OMPL,sudden_intrusion,39,303,1,0,1,0.0722,0.01,0.0,3046.71
+Classical OMPL,sudden_intrusion,40,312,1,0,1,0.045,0.01,0.0,0.22
+Classical OMPL,sudden_intrusion,41,310,1,0,1,0.045,0.01,0.0,1632.92
+Classical OMPL,sudden_intrusion,42,287,1,0,1,0.0696,0.01,0.0,1996.45
+Classical OMPL,sudden_intrusion,43,303,1,0,1,0.0732,0.01,0.0,4323.87
+Classical OMPL,sudden_intrusion,44,306,1,0,1,0.0732,0.01,0.0,1435.62
+Classical OMPL,sudden_intrusion,45,309,1,0,1,0.0732,0.01,0.0,0.09
+Classical OMPL,sudden_intrusion,46,302,1,0,1,0.0732,0.01,0.0,0.0
+Classical OMPL,sudden_intrusion,47,287,1,0,1,0.0733,0.01,0.0,3309.06
+Classical OMPL,sudden_intrusion,48,289,1,0,1,0.0707,0.01,0.0,2487.72
+Classical OMPL,sudden_intrusion,49,264,1,0,1,0.0704,0.01,0.0,3042.35
+Classical OMPL,sudden_intrusion,50,308,1,0,1,0.0558,0.01,0.0,0.0
+Diff-MoveIt (Ours),narrow_passage,1,310,1,0,1,0.082,0.0672,0.0,0.0
+Diff-MoveIt (Ours),narrow_passage,2,304,1,0,1,0.0862,0.6907,0.7848,4094.96
+Diff-MoveIt (Ours),narrow_passage,3,301,1,0,1,0.0868,1.2608,0.8735,5050.25
+Diff-MoveIt (Ours),narrow_passage,4,308,1,0,1,0.079,0.2969,5.7023,94.37
+Diff-MoveIt (Ours),narrow_passage,5,308,1,0,1,0.079,0.1919,5.705,427.79
+Diff-MoveIt (Ours),narrow_passage,6,308,1,0,1,0.0573,0.4389,4.7169,1432.29
+Diff-MoveIt (Ours),narrow_passage,7,304,1,0,1,0.0868,0.1534,1.5315,4263.37
+Diff-MoveIt (Ours),narrow_passage,8,301,1,0,1,0.0876,0.1863,0.7537,4331.99
+Diff-MoveIt (Ours),narrow_passage,9,312,1,0,1,0.0979,0.0469,0.4137,1159.9
+Diff-MoveIt (Ours),narrow_passage,10,312,1,0,1,0.0979,0.0552,0.0,0.01
+Diff-MoveIt (Ours),narrow_passage,11,309,1,0,1,0.0979,0.063,1.0533,1857.93
+Diff-MoveIt (Ours),narrow_passage,12,312,1,0,1,0.0857,0.1305,0.7641,4778.95
+Diff-MoveIt (Ours),narrow_passage,13,310,1,0,1,0.0757,0.147,0.8422,2608.95
+Diff-MoveIt (Ours),narrow_passage,14,308,1,0,1,0.0757,0.0268,0.2179,77.22
+Diff-MoveIt (Ours),narrow_passage,15,304,1,0,1,0.0757,0.0554,0.2012,32.08
+Diff-MoveIt (Ours),narrow_passage,16,299,1,0,1,0.0869,0.1121,0.857,5230.75
+Diff-MoveIt (Ours),narrow_passage,17,292,1,0,1,0.0873,0.1979,0.8924,4780.47
+Diff-MoveIt (Ours),narrow_passage,18,307,1,0,1,0.0865,0.4739,0.8514,4137.26
+Diff-MoveIt (Ours),narrow_passage,19,311,1,0,1,0.0813,0.0151,0.0,0.31
+Diff-MoveIt (Ours),narrow_passage,20,221,1,0,1,0.0813,0.0411,0.0,0.0
+Diff-MoveIt (Ours),narrow_passage,21,308,1,0,1,0.0813,1.0012,0.9395,420.14
+Diff-MoveIt (Ours),narrow_passage,22,305,1,0,1,0.086,0.1165,0.7766,5118.62
+Diff-MoveIt (Ours),narrow_passage,23,310,1,0,1,0.0868,0.2716,0.8337,3964.24
+Diff-MoveIt (Ours),narrow_passage,24,307,1,0,1,0.081,0.3579,5.8773,6537.93
+Diff-MoveIt (Ours),narrow_passage,25,308,1,0,1,0.081,0.3404,5.3462,4342.28
+Diff-MoveIt (Ours),narrow_passage,26,294,1,0,1,0.0861,0.3089,0.852,5117.67
+Diff-MoveIt (Ours),narrow_passage,27,304,1,0,1,0.0863,0.112,0.9681,4501.86
+Diff-MoveIt (Ours),narrow_passage,28,309,1,0,1,0.0882,0.0931,0.8981,4028.67
+Diff-MoveIt (Ours),narrow_passage,29,308,1,0,1,0.0877,0.0283,0.0,0.07
+Diff-MoveIt (Ours),narrow_passage,30,308,1,0,1,0.1068,0.0393,0.3534,828.16
+Diff-MoveIt (Ours),narrow_passage,31,306,1,0,1,0.086,0.7776,0.923,5486.43
+Diff-MoveIt (Ours),narrow_passage,32,312,1,0,1,0.0818,0.2949,5.9076,1785.27
+Diff-MoveIt (Ours),narrow_passage,33,312,1,0,1,0.0818,0.0269,0.0,0.0
+Diff-MoveIt (Ours),narrow_passage,34,310,1,0,1,0.0818,0.594,5.6842,2530.87
+Diff-MoveIt (Ours),narrow_passage,35,309,1,0,1,0.0818,0.138,5.9178,1872.02
+Diff-MoveIt (Ours),narrow_passage,36,309,1,0,1,0.0818,0.0416,0.0,0.0
+Diff-MoveIt (Ours),narrow_passage,37,305,1,0,1,0.0815,0.1422,5.5564,1320.59
+Diff-MoveIt (Ours),narrow_passage,38,305,1,0,1,0.086,0.0988,0.8657,4432.64
+Diff-MoveIt (Ours),narrow_passage,39,305,1,0,1,0.0867,0.5429,0.8149,4598.16
+Diff-MoveIt (Ours),narrow_passage,40,310,1,0,1,0.0972,0.0472,0.7195,1157.59
+Diff-MoveIt (Ours),narrow_passage,41,303,1,0,1,0.0972,0.0405,0.0,0.01
+Diff-MoveIt (Ours),narrow_passage,42,306,1,0,1,0.0972,0.064,1.0227,674.08
+Diff-MoveIt (Ours),narrow_passage,43,292,1,0,1,0.0876,0.1177,0.677,4156.26
+Diff-MoveIt (Ours),narrow_passage,44,301,1,0,1,0.089,0.124,0.8857,3583.3
+Diff-MoveIt (Ours),narrow_passage,45,309,1,0,1,0.086,0.038,0.4317,322.58
+Diff-MoveIt (Ours),narrow_passage,46,305,1,0,1,0.086,0.0125,0.0,0.0
+Diff-MoveIt (Ours),narrow_passage,47,292,1,0,1,0.086,0.5246,0.9674,3867.05
+Diff-MoveIt (Ours),narrow_passage,48,305,1,0,1,0.086,0.0954,1.0605,4130.09
+Diff-MoveIt (Ours),narrow_passage,49,308,1,0,1,0.086,0.0422,0.0,9.06
+Diff-MoveIt (Ours),narrow_passage,50,312,1,0,1,0.086,0.0731,0.0,0.0
+Diff-MoveIt (Ours),dynamic_obstacle,1,305,1,0,1,0.0337,0.0699,4.0999,3924.77
+Diff-MoveIt (Ours),dynamic_obstacle,2,311,1,0,1,0.0332,0.0629,3.89,2095.39
+Diff-MoveIt (Ours),dynamic_obstacle,3,312,1,0,1,0.0297,0.1508,5.1558,2263.18
+Diff-MoveIt (Ours),dynamic_obstacle,4,309,1,0,1,0.0903,0.0448,0.0,0.34
+Diff-MoveIt (Ours),dynamic_obstacle,5,309,1,0,1,0.0903,0.032,0.0,0.0
+Diff-MoveIt (Ours),dynamic_obstacle,6,305,1,0,1,0.0319,1.7753,4.74,2361.77
+Diff-MoveIt (Ours),dynamic_obstacle,7,301,1,0,1,0.069,0.0378,0.415,1168.04
+Diff-MoveIt (Ours),dynamic_obstacle,8,308,1,0,1,0.069,0.0395,0.0,0.06
+Diff-MoveIt (Ours),dynamic_obstacle,9,302,1,0,1,0.0384,0.1751,2.2277,3440.08
+Diff-MoveIt (Ours),dynamic_obstacle,10,302,1,0,1,0.0347,0.0401,3.6545,2457.73
+Diff-MoveIt (Ours),dynamic_obstacle,11,310,1,0,1,0.0327,0.1257,5.5539,1775.32
+Diff-MoveIt (Ours),dynamic_obstacle,12,133,1,0,1,0.0319,0.1792,5.0706,2938.04
+Diff-MoveIt (Ours),dynamic_obstacle,13,311,1,0,1,0.0347,0.0304,3.4583,1029.96
+Diff-MoveIt (Ours),dynamic_obstacle,14,310,1,0,1,0.0347,0.1031,3.6079,1345.11
+Diff-MoveIt (Ours),dynamic_obstacle,15,310,1,0,1,0.0347,0.0586,3.7213,3204.65
+Diff-MoveIt (Ours),dynamic_obstacle,16,309,1,0,1,0.0342,0.1269,3.2793,2591.14
+Diff-MoveIt (Ours),dynamic_obstacle,17,309,1,0,1,0.058,0.0713,1.8337,2572.79
+Diff-MoveIt (Ours),dynamic_obstacle,18,309,1,0,1,0.058,0.0624,0.9611,229.08
+Diff-MoveIt (Ours),dynamic_obstacle,19,309,1,0,1,0.058,0.1065,0.9539,171.99
+Diff-MoveIt (Ours),dynamic_obstacle,20,303,1,0,1,0.058,0.2373,2.1298,3470.75
+Diff-MoveIt (Ours),dynamic_obstacle,21,306,1,0,1,0.058,0.1284,1.9791,2591.93
+Diff-MoveIt (Ours),dynamic_obstacle,22,312,1,0,1,0.058,0.1525,0.9611,243.97
+Diff-MoveIt (Ours),dynamic_obstacle,23,311,1,0,1,0.0408,0.1287,1.5037,2343.73
+Diff-MoveIt (Ours),dynamic_obstacle,24,312,1,0,1,0.039,0.0703,2.3735,2407.71
+Diff-MoveIt (Ours),dynamic_obstacle,25,311,1,0,1,0.0312,0.2203,4.5389,2063.76
+Diff-MoveIt (Ours),dynamic_obstacle,26,307,1,0,1,0.029,1.8524,5.5265,1762.64
+Diff-MoveIt (Ours),dynamic_obstacle,27,309,1,0,1,0.1169,0.0308,0.0,1.88
+Diff-MoveIt (Ours),dynamic_obstacle,28,309,1,0,1,0.0557,0.1196,1.1699,972.24
+Diff-MoveIt (Ours),dynamic_obstacle,29,306,1,0,1,0.0307,0.1414,4.1048,5143.15
+Diff-MoveIt (Ours),dynamic_obstacle,30,310,1,0,1,0.0307,0.4522,5.2991,3383.27
+Diff-MoveIt (Ours),dynamic_obstacle,31,310,1,0,1,0.0307,0.1882,4.7827,1869.28
+Diff-MoveIt (Ours),dynamic_obstacle,32,307,1,0,1,0.0307,0.177,4.7086,1723.23
+Diff-MoveIt (Ours),dynamic_obstacle,33,309,1,0,1,0.0307,0.5917,5.3492,4375.43
+Diff-MoveIt (Ours),dynamic_obstacle,34,309,1,0,1,0.0307,0.1343,5.2828,4408.92
+Diff-MoveIt (Ours),dynamic_obstacle,35,309,1,0,1,0.0307,0.5157,5.6975,3102.49
+Diff-MoveIt (Ours),dynamic_obstacle,36,308,1,0,1,0.0307,0.0879,4.6036,1294.01
+Diff-MoveIt (Ours),dynamic_obstacle,37,300,1,0,1,0.0363,1.5072,3.4961,2633.13
+Diff-MoveIt (Ours),dynamic_obstacle,38,307,1,0,1,0.0302,0.1987,4.9345,2164.5
+Diff-MoveIt (Ours),dynamic_obstacle,39,306,1,0,1,0.0299,0.2073,5.5108,1973.06
+Diff-MoveIt (Ours),dynamic_obstacle,40,303,1,0,1,0.0293,1.6699,5.6521,3405.33
+Diff-MoveIt (Ours),dynamic_obstacle,41,310,1,0,1,0.0293,0.5247,4.8297,1486.54
+Diff-MoveIt (Ours),dynamic_obstacle,42,297,1,0,1,0.04,0.0301,5.3426,1303.01
+Diff-MoveIt (Ours),dynamic_obstacle,43,309,1,0,1,0.0397,0.0511,2.3297,2067.43
+Diff-MoveIt (Ours),dynamic_obstacle,44,312,1,0,1,0.0309,0.1273,3.2591,3918.45
+Diff-MoveIt (Ours),dynamic_obstacle,45,306,1,0,1,0.0366,0.1729,3.1475,2258.88
+Diff-MoveIt (Ours),dynamic_obstacle,46,312,1,0,1,0.0353,0.0761,3.2639,2510.36
+Diff-MoveIt (Ours),dynamic_obstacle,47,309,1,0,1,0.0497,0.0654,2.7562,510.36
+Diff-MoveIt (Ours),dynamic_obstacle,48,306,1,0,1,0.0361,0.126,4.5734,1784.88
+Diff-MoveIt (Ours),dynamic_obstacle,49,310,1,0,1,0.0342,0.1716,3.8564,1988.06
+Diff-MoveIt (Ours),dynamic_obstacle,50,309,1,0,1,0.0626,0.0399,0.7264,2406.71
+Diff-MoveIt (Ours),sudden_intrusion,1,309,1,0,1,0.1001,0.0092,0.0,0.28
+Diff-MoveIt (Ours),sudden_intrusion,2,307,1,0,1,0.1001,0.0356,1.0054,255.88
+Diff-MoveIt (Ours),sudden_intrusion,3,305,1,0,1,0.0781,1.194,0.8914,2793.66
+Diff-MoveIt (Ours),sudden_intrusion,4,34,1,0,1,0.0776,0.0248,1.0343,7170.08
+Diff-MoveIt (Ours),sudden_intrusion,5,298,1,0,1,0.0782,1.523,0.8749,2373.19
+Diff-MoveIt (Ours),sudden_intrusion,6,310,1,0,1,0.0796,0.0662,3.6736,667.72
+Diff-MoveIt (Ours),sudden_intrusion,7,310,1,0,1,0.0796,0.0113,0.0,0.02
+Diff-MoveIt (Ours),sudden_intrusion,8,309,1,0,1,0.0814,0.0834,0.8835,1678.49
+Diff-MoveIt (Ours),sudden_intrusion,9,310,1,0,1,0.079,0.0792,0.9742,2405.42
+Diff-MoveIt (Ours),sudden_intrusion,10,309,1,0,1,0.0637,0.0703,0.8349,2369.05
+Diff-MoveIt (Ours),sudden_intrusion,11,308,1,0,1,0.0637,0.0597,0.1422,72.65
+Diff-MoveIt (Ours),sudden_intrusion,12,307,1,0,1,0.0637,0.1551,0.1107,54.19
+Diff-MoveIt (Ours),sudden_intrusion,13,297,1,0,1,0.0795,0.8731,1.0485,2429.89
+Diff-MoveIt (Ours),sudden_intrusion,14,301,1,0,1,0.0776,0.1451,1.1081,1960.62
+Diff-MoveIt (Ours),sudden_intrusion,15,318,1,0,1,0.0789,0.0314,1.0937,2614.34
+Diff-MoveIt (Ours),sudden_intrusion,16,329,1,0,1,0.0782,0.0751,1.6601,1661.08
+Diff-MoveIt (Ours),sudden_intrusion,17,312,1,0,1,0.0782,0.0359,0.0,0.01
+Diff-MoveIt (Ours),sudden_intrusion,18,322,1,0,1,0.0782,0.0567,1.7591,1778.91
+Diff-MoveIt (Ours),sudden_intrusion,19,306,1,0,1,0.0788,0.0732,0.8243,2403.91
+Diff-MoveIt (Ours),sudden_intrusion,20,310,1,0,1,0.0788,0.0524,3.0774,1779.93
+Diff-MoveIt (Ours),sudden_intrusion,21,309,1,0,1,0.0788,0.0731,4.2015,365.6
+Diff-MoveIt (Ours),sudden_intrusion,22,309,1,0,1,0.0788,0.0081,0.0,0.0
+Diff-MoveIt (Ours),sudden_intrusion,23,310,1,0,1,0.0788,0.0384,0.0,0.0
+Diff-MoveIt (Ours),sudden_intrusion,24,311,1,0,1,0.0792,0.0478,1.0723,2278.45
+Diff-MoveIt (Ours),sudden_intrusion,25,308,1,0,1,0.0765,0.1176,1.1047,1815.0
+Diff-MoveIt (Ours),sudden_intrusion,26,311,1,0,1,0.077,0.8111,0.9999,1798.55
+Diff-MoveIt (Ours),sudden_intrusion,27,309,1,0,1,0.0757,0.0783,1.1691,1110.43
+Diff-MoveIt (Ours),sudden_intrusion,28,310,1,0,1,0.0757,0.0687,0.0614,69.6
+Diff-MoveIt (Ours),sudden_intrusion,29,308,1,0,1,0.0757,0.0263,1.0586,622.4
+Diff-MoveIt (Ours),sudden_intrusion,30,310,1,0,1,0.0777,1.0709,0.8264,2387.88
+Diff-MoveIt (Ours),sudden_intrusion,31,306,1,0,1,0.0609,0.0988,0.9713,2635.96
+Diff-MoveIt (Ours),sudden_intrusion,32,309,1,0,1,0.0609,0.0507,0.3843,82.25
+Diff-MoveIt (Ours),sudden_intrusion,33,309,1,0,1,0.0609,0.0126,0.2791,77.54
+Diff-MoveIt (Ours),sudden_intrusion,34,311,1,0,1,0.0609,0.0845,1.1081,1617.95
+Diff-MoveIt (Ours),sudden_intrusion,35,309,1,0,1,0.077,0.4869,0.9879,2210.56
+Diff-MoveIt (Ours),sudden_intrusion,36,309,1,0,1,0.077,0.707,1.0311,2436.61
+Diff-MoveIt (Ours),sudden_intrusion,37,311,1,0,1,0.0833,0.0831,2.96,2161.38
+Diff-MoveIt (Ours),sudden_intrusion,38,312,1,0,1,0.0692,0.0605,0.0517,34.26
+Diff-MoveIt (Ours),sudden_intrusion,39,308,1,0,1,0.0692,0.0317,0.0,0.0
+Diff-MoveIt (Ours),sudden_intrusion,40,310,1,0,1,0.0815,0.0407,1.0237,1390.98
+Diff-MoveIt (Ours),sudden_intrusion,41,301,1,0,1,0.078,0.0537,1.0881,2228.55
+Diff-MoveIt (Ours),sudden_intrusion,42,310,1,0,1,0.078,0.3069,3.6758,1803.91
+Diff-MoveIt (Ours),sudden_intrusion,43,309,1,0,1,0.078,0.075,4.1076,246.33
+Diff-MoveIt (Ours),sudden_intrusion,44,310,1,0,1,0.078,0.024,0.0,0.0
+Diff-MoveIt (Ours),sudden_intrusion,45,310,1,0,1,0.078,0.0418,3.4225,1773.46
+Diff-MoveIt (Ours),sudden_intrusion,46,310,1,0,1,0.0773,0.0903,0.9297,2718.96
+Diff-MoveIt (Ours),sudden_intrusion,47,308,1,0,1,0.0768,0.0681,0.9934,2590.56
+Diff-MoveIt (Ours),sudden_intrusion,48,47,1,0,1,0.0775,0.0278,1.001,7041.87
+Diff-MoveIt (Ours),sudden_intrusion,49,310,1,0,1,0.0789,0.0971,0.9626,819.78
+Diff-MoveIt (Ours),sudden_intrusion,50,310,1,0,1,0.0789,0.0219,0.0,0.03

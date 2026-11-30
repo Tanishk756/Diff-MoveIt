@@ -1,0 +1,7 @@
+# Service to enable/disable the CBF filter for baseline ablation comparisons
+bool enable_barrier_filter             # If false, controller executes nominal trajectory raw
+float64 barrier_gain_gamma             # Optional: update class-K gain gamma
+float64 safety_margin_d_safe           # Optional: update d_safe threshold in meters
+---
+bool success
+string message

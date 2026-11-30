@@ -1,0 +1,162 @@
+<mujoco model="franka_panda_workcell">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="auto"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.3 0.3 0.3" specular="0.3 0.3 0.3"/>
+  </visual>
+
+  <asset>
+    <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.16 0.19 0.24" rgb2="0.20 0.24 0.30" width="512" height="512"/>
+    <material name="floor_mat" texture="grid_tex" texrepeat="8 8" reflectance="0.15"/>
+    <material name="table_mat" rgba="0.24 0.27 0.32 1" specular="0.3" shininess="0.4"/>
+    <material name="pedestal_mat" rgba="0.18 0.20 0.24 1" specular="0.4"/>
+    <material name="panda_white" rgba="0.93 0.94 0.96 1" specular="0.4" shininess="0.5"/>
+    <material name="panda_dark" rgba="0.20 0.22 0.26 1" specular="0.3"/>
+    <material name="socket_green" rgba="0.12 0.78 0.32 1"/>
+    <material name="bin_blue" rgba="0.18 0.48 0.85 1"/>
+    <material name="rail_yellow" rgba="0.95 0.75 0.10 1"/>
+    <material name="obs_red" rgba="0.95 0.18 0.18 1"/>
+    <material name="obs_halo" rgba="1.0 0.65 0.0 0.22"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.5 -0.5 2.2" dir="-0.2 0.2 -1" directional="true" castshadow="true"/>
+    <geom name="floor" type="plane" size="5 5 0.1" material="floor_mat"/>
+
+    <!-- Robot Pedestal -->
+    <body name="panda_pedestal" pos="0 0 0.2">
+      <geom type="cylinder" size="0.14 0.2" material="pedestal_mat"/>
+    </body>
+
+    <!-- Industrial Assembly Workbench (x = 0.20..0.96 m, clear of 0.14 m pedestal) -->
+    <body name="assembly_table" pos="0.58 0 0.2">
+      <geom name="table_top" type="box" size="0.38 0.65 0.2" material="table_mat"/>
+      <geom name="rail_back" type="box" pos="0.365 0 0.24" size="0.015 0.65 0.04" material="rail_yellow"/>
+    </body>
+
+    <!-- Peg-in-Hole Precision Assembly Socket -->
+    <body name="assembly_socket" pos="0.55 0.12 0.42">
+      <geom type="box" size="0.07 0.07 0.02" material="socket_green"/>
+      <geom type="cylinder" pos="0 0 0.022" size="0.035 0.005" rgba="0.2 1.0 0.4 1"/>
+    </body>
+
+    <!-- Left Sorting Tray (4-walled bin) -->
+    <body name="sorting_bin_left" pos="0.46 -0.34 0.405">
+      <geom type="box" pos="0 0 0.0075" size="0.11 0.12 0.0075" material="bin_blue"/>
+      <geom type="box" pos="0 -0.112 0.032" size="0.11 0.008 0.028" material="bin_blue"/>
+      <geom type="box" pos="0  0.112 0.032" size="0.11 0.008 0.028" material="bin_blue"/>
+      <geom type="box" pos="-0.102 0 0.032" size="0.008 0.12 0.028" material="bin_blue"/>
+      <geom type="box" pos=" 0.102 0 0.032" size="0.008 0.12 0.028" material="bin_blue"/>
+    </body>
+
+    <!-- Dynamic Intrusion Obstacle (Mocap body driven by ROS 2 /diff_moveit/dynamic_obstacle) -->
+    <body name="dynamic_obstacle" mocap="true" pos="0.42 0.0 0.72">
+      <geom name="obs_core" type="sphere" size="0.07" material="obs_red" contype="0" conaffinity="0"/>
+      <geom name="obs_safety_halo" type="sphere" size="0.12" material="obs_halo" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Franka Emika Panda 7-DOF Arm (Exact URDF kinematic chain + realistic rotor armature & damping) -->
+    <body name="panda_link0" pos="0 0 0.4">
+      <geom type="cylinder" pos="0 0 0.05" size="0.08 0.05" material="panda_dark" contype="0" conaffinity="0"/>
+
+      <body name="panda_link1" pos="0 0 0.333">
+        <joint name="panda_joint1" type="hinge" axis="0 0 1" range="-2.8973 2.8973" armature="0.15" damping="4.0" frictionloss="0.2"/>
+        <inertial pos="0.003875 0.002081 -0.04762" mass="4.970684" diaginertia="0.703 0.706 0.009"/>
+        <geom type="capsule" fromto="0 0 -0.28 0 0 0.04" size="0.055" material="panda_white"/>
+
+        <body name="panda_link2" pos="0 0 0" euler="-1.5707963 0 0">
+          <joint name="panda_joint2" type="hinge" axis="0 0 1" range="-1.7628 1.7628" armature="0.15" damping="4.0" frictionloss="0.2"/>
+          <inertial pos="-0.003141 -0.02872 0.003495" mass="3.2" diaginertia="0.05 0.05 0.03"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.316 0" size="0.052" material="panda_white"/>
+
+          <body name="panda_link3" pos="0 -0.316 0" euler="1.5707963 0 0">
+            <joint name="panda_joint3" type="hinge" axis="0 0 1" range="-2.8973 2.8973" armature="0.15" damping="4.0" frictionloss="0.2"/>
+            <inertial pos="0.027518 0.039252 -0.066502" mass="3.228604" diaginertia="0.037 0.036 0.011"/>
+            <geom type="capsule" fromto="0 0 -0.04 0.0825 0 0" size="0.050" material="panda_white"/>
+
+            <body name="panda_link4" pos="0.0825 0 0" euler="1.5707963 0 0">
+              <joint name="panda_joint4" type="hinge" axis="0 0 1" range="-3.0718 -0.0698" armature="0.15" damping="4.0" frictionloss="0.2"/>
+              <inertial pos="-0.05317 0.104419 0.027454" mass="3.587895" diaginertia="0.026 0.020 0.028"/>
+              <geom type="capsule" fromto="0 0 0 -0.0825 0.384 0" size="0.048" material="panda_white"/>
+
+              <body name="panda_link5" pos="-0.0825 0.384 0" euler="-1.5707963 0 0">
+                <joint name="panda_joint5" type="hinge" axis="0 0 1" range="-2.8973 2.8973" armature="0.08" damping="2.5" frictionloss="0.1"/>
+                <inertial pos="-0.011953 0.041065 -0.034104" mass="1.225946" diaginertia="0.035 0.029 0.009"/>
+                <geom type="capsule" fromto="0 0 -0.18 0 0 0.02" size="0.042" material="panda_white"/>
+
+                <body name="panda_link6" pos="0 0 0" euler="1.5707963 0 0">
+                  <joint name="panda_joint6" type="hinge" axis="0 0 1" range="-0.0175 3.7525" armature="0.08" damping="2.5" frictionloss="0.1"/>
+                  <inertial pos="0.060149 -0.014117 -0.010517" mass="1.666555" diaginertia="0.004 0.005 0.005"/>
+                  <geom type="capsule" fromto="0 0 0 0.088 0 0" size="0.040" material="panda_dark"/>
+
+                  <body name="panda_link7" pos="0.088 0 0" euler="1.5707963 0 0">
+                    <joint name="panda_joint7" type="hinge" axis="0 0 1" range="-2.8973 2.8973" armature="0.05" damping="2.0" frictionloss="0.1"/>
+                    <inertial pos="0.010517 -0.004252 0.061597" mass="0.735522" diaginertia="0.012 0.010 0.005"/>
+                    <geom type="cylinder" pos="0 0 0.05" size="0.036 0.04" material="panda_dark"/>
+
+                    <body name="panda_hand" pos="0 0 0.107" euler="0 0 -0.785398">
+                      <inertial pos="-0.01 0 0.03" mass="0.73" diaginertia="0.002 0.0025 0.0017"/>
+                      <geom type="box" pos="0 0 0.025" size="0.02 0.095 0.025" material="panda_white"/>
+                      <camera name="wrist_cam" pos="0.04 0 0.03" euler="0 -1.5708 0" fovy="65"/>
+                      <body name="panda_leftfinger" pos="0 0 0.0584">
+                        <joint name="panda_finger_joint1" type="slide" axis="0 1 0" range="0.0 0.04" damping="2.0"/>
+                        <inertial pos="0 0.01 0.02" mass="0.015" diaginertia="2.4e-6 2.4e-6 7.5e-7"/>
+                        <geom name="finger_left" type="box" pos="0 0.01 0.02" size="0.01 0.008 0.02" material="panda_dark" friction="1.8 0.05 0.01"/>
+                      </body>
+                      <body name="panda_rightfinger" pos="0 0 0.0584" euler="0 0 3.1415926">
+                        <joint name="panda_finger_joint2" type="slide" axis="0 1 0" range="0.0 0.04" damping="2.0"/>
+                        <inertial pos="0 0.01 0.02" mass="0.015" diaginertia="2.4e-6 2.4e-6 7.5e-7"/>
+                        <geom name="finger_right" type="box" pos="0 0.01 0.02" size="0.01 0.008 0.02" material="panda_dark" friction="1.8 0.05 0.01"/>
+                      </body>
+                      <site name="panda_tcp" pos="0 0 0.1034" size="0.012" rgba="0.1 1.0 0.3 0.9"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Rigid-Body Contact Orange Workpiece Peg (placed after Panda so arm joints stay qpos[0:7]) -->
+    <body name="workpiece_peg" pos="0.46 -0.34 0.455">
+      <freejoint name="peg_freejoint"/>
+      <inertial pos="0 0 0" mass="0.08" diaginertia="3e-5 3e-5 2e-5"/>
+      <geom name="peg_geom" type="cylinder" size="0.020 0.035" rgba="0.98 0.45 0.09 1" friction="1.6 0.05 0.01" solref="0.01 1"/>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="panda_pedestal" body2="panda_link0"/>
+    <exclude body1="panda_pedestal" body2="panda_link1"/>
+    <exclude body1="panda_link0" body2="panda_link1"/>
+    <exclude body1="panda_link1" body2="panda_link2"/>
+    <exclude body1="panda_link2" body2="panda_link3"/>
+    <exclude body1="panda_link3" body2="panda_link4"/>
+    <exclude body1="panda_link4" body2="panda_link5"/>
+    <exclude body1="panda_link5" body2="panda_link6"/>
+    <exclude body1="panda_link6" body2="panda_link7"/>
+    <exclude body1="panda_link7" body2="panda_hand"/>
+    <exclude body1="panda_hand" body2="panda_leftfinger"/>
+    <exclude body1="panda_hand" body2="panda_rightfinger"/>
+    <exclude body1="panda_leftfinger" body2="panda_rightfinger"/>
+    <exclude body1="panda_link5" body2="panda_link7"/>
+    <exclude body1="panda_link2" body2="panda_link4"/>
+    <exclude body1="panda_link4" body2="panda_link6"/>
+  </contact>
+
+  <actuator>
+    <velocity name="act_joint1" joint="panda_joint1" kv="80" ctrlrange="-2.175 2.175"/>
+    <velocity name="act_joint2" joint="panda_joint2" kv="80" ctrlrange="-2.175 2.175"/>
+    <velocity name="act_joint3" joint="panda_joint3" kv="80" ctrlrange="-2.175 2.175"/>
+    <velocity name="act_joint4" joint="panda_joint4" kv="80" ctrlrange="-2.175 2.175"/>
+    <velocity name="act_joint5" joint="panda_joint5" kv="45" ctrlrange="-2.61 2.61"/>
+    <velocity name="act_joint6" joint="panda_joint6" kv="45" ctrlrange="-2.61 2.61"/>
+    <velocity name="act_joint7" joint="panda_joint7" kv="30" ctrlrange="-2.61 2.61"/>
+    <position name="act_finger1" joint="panda_finger_joint1" kp="250" ctrlrange="0.0 0.04"/>
+    <position name="act_finger2" joint="panda_finger_joint2" kp="250" ctrlrange="0.0 0.04"/>
+  </actuator>
+</mujoco>

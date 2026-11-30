@@ -1,0 +1,56 @@
+# ROS 2 Colcon Build Artifacts
+build/
+install/
+log/
+
+# Python Caches & Virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+# LaTeX Intermediate Files (keep main.tex, references.bib, figures/, main.pdf)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+
+# Large Generated Training Dataset (regenerate via collect_demonstrations.py)
+src/diff_moveit_policy/checkpoints/demos.npz
+
+# Temporary / Intermediate Evidence Artifacts
+evidence/temp_*.png
+evidence/test_*.png
+evidence/crop_*.png
+evidence/showcase_*.png
+evidence/actual_rviz_gui_window.png
+evidence/real_gazebo_and_rviz_*
+evidence/diff_moveit_complete_system_demonstration.mp4
+evidence/diff_moveit_official_showcase_demonstration.mp4
+evidence/diff_moveit_real_gazebo_rviz_showcase.mp4
+evidence/franka_panda_3d_*
+evidence/live_*.png
+evidence/live_*.gif
+evidence/diff_moveit_3d_perspectives.png
+
+# Temporary Debug / Scratch Scripts
+scripts/test_*.py
+scripts/test_*.sh
+scripts/check_*.py
+
+# IDE / OS / Hidden Tooling
+.vscode/
+.idea/
+.gemini/
+.claude/
+.cursor/
+.agent/
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store

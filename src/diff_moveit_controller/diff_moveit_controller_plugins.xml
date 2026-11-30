@@ -1,0 +1,9 @@
+<library path="diff_moveit_controller">
+  <class name="diff_moveit_controller/DiffMoveItController"
+         type="diff_moveit_controller::DiffMoveItController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Diff-MoveIt 500 Hz Real-Time Control Barrier Function Safety Controller.
+    </description>
+  </class>
+</library>

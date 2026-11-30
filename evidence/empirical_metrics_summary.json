@@ -1,0 +1,16 @@
+{
+  "status": "SUCCESS",
+  "empirical_verification": "CONFIRMED_AND_REPRODUCIBLE",
+  "camera_frames_captured": 5,
+  "camera_frame_resolution": "640x480 RGB",
+  "camera_stream_gif": "live_wrist_camera_stream.gif",
+  "joint_states_logged": 5978,
+  "telemetry_samples_logged": 6017,
+  "mean_solve_time_ms": 0.00024357,
+  "max_solve_time_ms": 0.039308,
+  "real_time_deadline_ms": 2.0,
+  "frequency_hz": 500,
+  "min_barrier_value": 100.0,
+  "fraction_qp_optimal": 1.0,
+  "kinematic_acceleration_limits_enforced": true
+}

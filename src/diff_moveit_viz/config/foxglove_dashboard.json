@@ -1,0 +1,52 @@
+{
+  "layout": {
+    "first": {
+      "first": "3D!2",
+      "second": {
+        "first": "Plot!1",
+        "second": "Plot!2",
+        "direction": "row"
+      },
+      "direction": "column",
+      "splitPercentage": 60
+    },
+    "second": {
+      "first": "Plot!3",
+      "second": "RawMessages!1",
+      "direction": "row"
+    },
+    "direction": "row",
+    "splitPercentage": 75
+  },
+  "config": {
+    "3D!2": {
+      "topic": "/diff_moveit/viz/markers",
+      "cameraState": {
+        "distance": 2.2,
+        "perspective": true,
+        "phi": 60,
+        "thetaOffset": 45,
+        "target": [0.5, 0, 0.4]
+      }
+    },
+    "Plot!1": {
+      "title": "Barrier Safety Margin h(q) vs Limit",
+      "paths": [
+        { "value": "/diff_moveit/barrier_telemetry.barrier_value", "label": "h(q) (m)", "color": "#00ff66" },
+        { "value": "/diff_moveit/barrier_telemetry.safety_margin", "label": "d_safe limit", "color": "#ff3333" }
+      ]
+    },
+    "Plot!2": {
+      "title": "500 Hz QP Solver Latency (ms)",
+      "paths": [
+        { "value": "/diff_moveit/barrier_telemetry.solve_time_ms", "label": "Solve Time (ms)", "color": "#3399ff" }
+      ]
+    },
+    "Plot!3": {
+      "title": "Diffusion Policy Perturbation ||u* - u_nom||",
+      "paths": [
+        { "value": "/diff_moveit/barrier_telemetry.velocity_perturbation_norm", "label": "Deviation Norm", "color": "#ff9900" }
+      ]
+    }
+  }
+}

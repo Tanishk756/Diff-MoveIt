@@ -1,0 +1,8 @@
+# Reset Gazebo, MoveIt planning scene, and policy for Monte Carlo trial iteration
+string experiment_scenario             # "narrow_passage", "dynamic_obstacle", or "human_intrusion"
+uint32 trial_index                     # Current trial number (e.g. 1 to 50)
+float64 obstacle_speed                 # Configured speed of the dynamic obstacle
+---
+bool success
+float64 initial_distance_to_target
+string message

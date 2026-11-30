@@ -1,0 +1,811 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="tabletop_assembly_world">
+    <!-- Physics parameters (1000 Hz physics loop) -->
+    <physics name="1ms" type="dart">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Plugins -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre</render_engine>
+    </plugin>
+
+    <!-- Lighting -->
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground Plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>10 10</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>10 10</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Robot Mounting Pedestal -->
+    <model name="panda_pedestal">
+      <static>true</static>
+      <pose>0 0 0.2 0 0 0</pose>
+      <link name="pedestal_link">
+        <collision name="pedestal_collision">
+          <geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry>
+        </collision>
+        <visual name="pedestal_visual">
+          <geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry>
+          <material>
+            <ambient>0.15 0.17 0.20 1</ambient>
+            <diffuse>0.22 0.25 0.30 1</diffuse>
+            <specular>0.4 0.4 0.4 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Industrial Assembly Workbench (x = 0.20..0.96 m, clear of 0.14 m pedestal) -->
+    <model name="assembly_table">
+      <static>true</static>
+      <pose>0.58 0 0.2 0 0 0</pose>
+      <link name="table_link">
+        <collision name="table_collision">
+          <geometry>
+            <box><size>0.76 1.30 0.4</size></box>
+          </geometry>
+        </collision>
+        <visual name="table_visual">
+          <geometry>
+            <box><size>0.76 1.30 0.4</size></box>
+          </geometry>
+          <material>
+            <ambient>0.18 0.20 0.24 1</ambient>
+            <diffuse>0.26 0.29 0.34 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+        <!-- Safety Guard Rail (Back) -->
+        <visual name="rail_back">
+          <pose>0.365 0 0.24 0 0 0</pose>
+          <geometry><box><size>0.03 1.30 0.08</size></box></geometry>
+          <material><ambient>0.85 0.65 0.05 1</ambient><diffuse>0.95 0.75 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Peg-in-Hole Precision Assembly Socket -->
+    <model name="assembly_socket">
+      <static>true</static>
+      <pose>0.55 0.12 0.42 0 0 0</pose>
+      <link name="socket_link">
+        <collision name="socket_collision">
+          <geometry>
+            <box><size>0.14 0.14 0.04</size></box>
+          </geometry>
+        </collision>
+        <visual name="socket_visual">
+          <geometry>
+            <box><size>0.14 0.14 0.04</size></box>
+          </geometry>
+          <material>
+            <ambient>0.08 0.55 0.22 1</ambient>
+            <diffuse>0.12 0.78 0.32 1</diffuse>
+          </material>
+        </visual>
+        <visual name="socket_ring">
+          <pose>0 0 0.022 0 0 0</pose>
+          <geometry><cylinder><radius>0.035</radius><length>0.01</length></cylinder></geometry>
+          <material><ambient>0.1 0.9 0.3 1</ambient><diffuse>0.2 1.0 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Industrial Sorting Tray (Left Bin) -->
+    <model name="sorting_bin_left">
+      <static>true</static>
+      <pose>0.46 -0.36 0.43 0 0 0</pose>
+      <link name="bin_link">
+        <collision name="bin_base"><geometry><box><size>0.22 0.24 0.06</size></box></geometry></collision>
+        <visual name="bin_visual">
+          <geometry><box><size>0.22 0.24 0.06</size></box></geometry>
+          <material><ambient>0.12 0.35 0.65 1</ambient><diffuse>0.18 0.48 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pickable Industrial Block -->
+    <model name="workpiece_block">
+      <pose>0.46 -0.36 0.485 0 0 0</pose>
+      <link name="block_link">
+        <collision name="block_col"><geometry><box><size>0.045 0.045 0.045</size></box></geometry></collision>
+        <visual name="block_vis">
+          <geometry><box><size>0.045 0.045 0.045</size></box></geometry>
+          <material><ambient>0.9 0.5 0.1 1</ambient><diffuse>1.0 0.6 0.15 1</diffuse></material>
+        </visual>
+        <inertial><mass>0.15</mass><inertia><ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz></inertia></inertial>
+      </link>
+    </model>
+
+    <!-- Third-Person 3D Observation Camera (Views Franka Panda arm, table, obstacle) -->
+    <model name="third_person_camera">
+      <static>true</static>
+      <pose>1.4 -0.9 0.95 0 0.32 2.45</pose>
+      <link name="camera_link">
+        <sensor name="third_person_sensor" type="camera">
+          <camera>
+            <horizontal_fov>1.15</horizontal_fov>
+            <image>
+              <width>960</width>
+              <height>540</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>10.0</far>
+            </clip>
+          </camera>
+          <always_on>true</always_on>
+          <update_rate>30</update_rate>
+          <visualize>true</visualize>
+          <topic>/third_person_camera/image</topic>
+        </sensor>
+      </link>
+    </model>
+
+    <!-- Dynamic Intrusion Obstacle (Kinematic sphere driven via ROS 2 set_pose & published on /diff_moveit/dynamic_obstacle) -->
+    <model name="dynamic_obstacle">
+      <static>true</static>
+      <pose>0.42 0.0 0.72 0 0 0</pose>
+      <link name="obstacle_sphere_link">
+        <collision name="sphere_collision">
+          <geometry>
+            <sphere><radius>0.07</radius></sphere>
+          </geometry>
+        </collision>
+        <visual name="sphere_visual">
+          <geometry>
+            <sphere><radius>0.07</radius></sphere>
+          </geometry>
+          <material>
+            <ambient>0.9 0.1 0.1 1</ambient>
+            <diffuse>0.95 0.18 0.18 1</diffuse>
+            <specular>0.6 0.2 0.2 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  
+  
+  <model name='panda'>
+    <pose>0 0 0.4 0 0 0</pose>
+    <joint name='world_to_base_joint' type='fixed'>
+      <pose relative_to='__model__'>0 0 0 0 0 0</pose>
+      <parent>world</parent>
+      <child>panda_link0</child>
+    </joint>
+    <link name='panda_link0'>
+      <pose relative_to='world_to_base_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.041018 -0.00014 0.049974 0 0 0</pose>
+        <mass>0.62976900000000002</mass>
+        <inertia>
+          <ixx>0.00315</ixx>
+          <ixy>8.2903999999999996e-07</ixy>
+          <ixz>0.00014999999999999999</ixz>
+          <iyy>0.0038800000000000002</iyy>
+          <iyz>8.2299000000000006e-06</iyz>
+          <izz>0.0042849999999999997</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link0_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link0.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link0_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link0.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint1' type='revolute'>
+      <pose relative_to='panda_link0'>0 0 0.333 0 0 0</pose>
+      <parent>panda_link0</parent>
+      <child>panda_link1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.8973</lower>
+          <upper>2.8973</upper>
+          <effort>87</effort>
+          <velocity>2.1749999999999998</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link1'>
+      <pose relative_to='panda_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.003875 0.002081 -0.04762 0 0 0</pose>
+        <mass>4.9706840000000003</mass>
+        <inertia>
+          <ixx>0.70337000000000005</ixx>
+          <ixy>-0.00013899999999999999</ixy>
+          <ixz>0.0067720000000000002</ixz>
+          <iyy>0.70660999999999996</iyy>
+          <iyz>0.019168999999999999</iyz>
+          <izz>0.0091170000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link1_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link1.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link1_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link1.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint2' type='revolute'>
+      <pose relative_to='panda_link1'>0 0 0 -1.570796326794897 0 0</pose>
+      <parent>panda_link1</parent>
+      <child>panda_link2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.7627999999999999</lower>
+          <upper>1.7627999999999999</upper>
+          <effort>87</effort>
+          <velocity>2.1749999999999998</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link2'>
+      <pose relative_to='panda_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.003141 -0.02872 0.003495 0 0 0</pose>
+        <mass>0.646926</mass>
+        <inertia>
+          <ixx>0.0079620000000000003</ixx>
+          <ixy>-0.0039249999999999997</ixy>
+          <ixz>0.010253999999999999</ixz>
+          <iyy>0.02811</iyy>
+          <iyz>0.00070399999999999998</iyz>
+          <izz>0.025995000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link2_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link2.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link2_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link2.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint3' type='revolute'>
+      <pose relative_to='panda_link2'>0 -0.316 0 1.570796326794897 0 0</pose>
+      <parent>panda_link2</parent>
+      <child>panda_link3</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.8973</lower>
+          <upper>2.8973</upper>
+          <effort>87</effort>
+          <velocity>2.1749999999999998</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link3'>
+      <pose relative_to='panda_joint3'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.027518 0.039252 -0.06650200000000001 0 0 0</pose>
+        <mass>3.2286039999999998</mass>
+        <inertia>
+          <ixx>0.037241999999999997</ixx>
+          <ixy>-0.0047609999999999996</ixy>
+          <ixz>-0.011396</ixz>
+          <iyy>0.036155</iyy>
+          <iyz>-0.012805</iyz>
+          <izz>0.010829999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link3_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link3.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link3_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link3.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint4' type='revolute'>
+      <pose relative_to='panda_link3'>0.0825 0 0 1.570796326794897 0 0</pose>
+      <parent>panda_link3</parent>
+      <child>panda_link4</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.0718000000000001</lower>
+          <upper>-0.069800000000000001</upper>
+          <effort>87</effort>
+          <velocity>2.1749999999999998</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link4'>
+      <pose relative_to='panda_joint4'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.05317 0.104419 0.027454 0 0 0</pose>
+        <mass>3.5878950000000001</mass>
+        <inertia>
+          <ixx>0.025853000000000001</ixx>
+          <ixy>0.007796</ixy>
+          <ixz>-0.0013320000000000001</ixz>
+          <iyy>0.019552</iyy>
+          <iyz>0.0086409999999999994</iyz>
+          <izz>0.028323000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link4_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link4.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link4_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link4.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint5' type='revolute'>
+      <pose relative_to='panda_link4'>-0.0825 0.384 0 -1.570796326794897 0 0</pose>
+      <parent>panda_link4</parent>
+      <child>panda_link5</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.8973</lower>
+          <upper>2.8973</upper>
+          <effort>12</effort>
+          <velocity>2.6099999999999999</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link5'>
+      <pose relative_to='panda_joint5'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.011953 0.041065 -0.034104 0 0 0</pose>
+        <mass>1.225946</mass>
+        <inertia>
+          <ixx>0.035548999999999997</ixx>
+          <ixy>-0.002117</ixy>
+          <ixz>-0.0040369999999999998</ixz>
+          <iyy>0.029474</iyy>
+          <iyz>0.00022900000000000001</iyz>
+          <izz>0.0086269999999999993</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link5_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link5.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link5_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link5.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint6' type='revolute'>
+      <pose relative_to='panda_link5'>0 0 0 1.570796326794897 0 0</pose>
+      <parent>panda_link5</parent>
+      <child>panda_link6</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.017500000000000002</lower>
+          <upper>3.7524999999999999</upper>
+          <effort>12</effort>
+          <velocity>2.6099999999999999</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link6'>
+      <pose relative_to='panda_joint6'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.060149 -0.014117 -0.010517 0 0 0</pose>
+        <mass>1.666555</mass>
+        <inertia>
+          <ixx>0.001964</ixx>
+          <ixy>0.00010900000000000001</ixy>
+          <ixz>-0.001158</ixz>
+          <iyy>0.0043540000000000002</iyy>
+          <iyz>0.00034099999999999999</iyz>
+          <izz>0.0054330000000000003</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link6_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link6.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='panda_link6_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link6.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_joint7' type='revolute'>
+      <pose relative_to='panda_link6'>0.08799999999999999 0 0 1.570796326794897 0 0</pose>
+      <parent>panda_link6</parent>
+      <child>panda_link7</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.8973</lower>
+          <upper>2.8973</upper>
+          <effort>12</effort>
+          <velocity>2.6099999999999999</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.5</damping>
+          <friction>0.10000000000000001</friction>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_link7'>
+      <pose relative_to='panda_joint7'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.002998378495497338 -1.318726598292873e-06 0.1009286037103859 0 0 0</pose>
+        <mass>1.5375220000000001</mass>
+        <inertia>
+          <ixx>0.018743849348797512</ixx>
+          <ixy>-0.0012411732977415069</ixy>
+          <ixz>-0.00077901300058731682</ixz>
+          <iyy>0.016309082829499069</iyy>
+          <iyz>-0.00097674518661352758</iyz>
+          <izz>0.010665272221237639</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_link7_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/link7.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='panda_link7_fixed_joint_lump__panda_hand_collision_1'>
+        <pose>0 0 0.107 0 0 -0.785398163397</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/collision/hand.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <collision name='panda_link7_fixed_joint_lump__wrist_camera_link_collision_2'>
+        <pose>0.02828427124747458 -0.02828427124744922 0.137 0 -1.570796326794897 -0.785398163397</pose>
+        <geometry>
+          <box>
+            <size>0.025 0.09 0.025</size>
+          </box>
+        </geometry>
+        <surface>
+          <contact>
+            <ode/>
+          </contact>
+          <friction>
+            <ode/>
+          </friction>
+        </surface>
+      </collision>
+      <visual name='panda_link7_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/link7.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='panda_link7_fixed_joint_lump__panda_hand_visual_1'>
+        <pose>0 0 0.107 0 0 -0.785398163397</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/hand.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name='panda_link7_fixed_joint_lump__wrist_camera_link_visual_2'>
+        <pose>0.02828427124747458 -0.02828427124744922 0.137 0 -1.570796326794897 -0.785398163397</pose>
+        <geometry>
+          <box>
+            <size>0.025 0.09 0.025</size>
+          </box>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <sensor name='wrist_d435i_sensor' type='rgbd_camera'>
+        <camera>
+          <horizontal_fov>1.204</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.10000000000000001</near>
+            <far>3</far>
+          </clip>
+          <depth_camera>
+            <clip>
+              <near>0.10000000000000001</near>
+              <far>3</far>
+            </clip>
+            <output>depths</output>
+          </depth_camera>
+        </camera>
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+        <topic>/wrist_camera</topic>
+        <pose>0.0282843 -0.0282843 0.137 0 -1.5708 -0.785398</pose>
+      </sensor>
+    </link>
+    <joint name='panda_finger_joint1' type='prismatic'>
+      <pose relative_to='panda_link7'>0 0 0.1654 0 0 -0.785398163397</pose>
+      <parent>panda_link7</parent>
+      <child>panda_leftfinger</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.040000000000000001</upper>
+          <effort>20</effort>
+          <velocity>0.20000000000000001</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_leftfinger'>
+      <pose relative_to='panda_finger_joint1'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0.01 0.02 0 0 0</pose>
+        <mass>0.014999999999999999</mass>
+        <inertia>
+          <ixx>2.3750000000000001e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.3750000000000001e-06</iyy>
+          <iyz>0</iyz>
+          <izz>7.5000000000000002e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_leftfinger_collision'>
+        <pose>0 0.01 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.02 0.015 0.04</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='panda_leftfinger_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/finger.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name='panda_finger_joint2' type='prismatic'>
+      <pose relative_to='panda_link7'>0 0 0.1654 0 0 2.356194490193</pose>
+      <parent>panda_link7</parent>
+      <child>panda_rightfinger</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>0.040000000000000001</upper>
+          <effort>20</effort>
+          <velocity>0.20000000000000001</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='panda_rightfinger'>
+      <pose relative_to='panda_finger_joint2'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0.01 0.02 0 0 0</pose>
+        <mass>0.014999999999999999</mass>
+        <inertia>
+          <ixx>2.3750000000000001e-06</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>2.3750000000000001e-06</iyy>
+          <iyz>0</iyz>
+          <izz>7.5000000000000002e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='panda_rightfinger_collision'>
+        <pose>0 0.01 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.02 0.015 0.04</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name='panda_rightfinger_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://franka_description/meshes/robot_arms/fer/visual/finger.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <plugin name='ign_ros2_control::IgnitionROS2ControlPlugin' filename='ign_ros2_control-system'>
+      <parameters>/mnt/c/Users/droni/Desktop/robot/install/diff_moveit_controller/share/diff_moveit_controller/config/diff_moveit_controllers.yaml</parameters>
+    </plugin>
+    <frame name='panda_tcp_joint' attached_to='panda_hand'>
+      <pose>0 0 0.1034 0 -0 0</pose>
+    </frame>
+    <frame name='panda_tcp' attached_to='panda_tcp_joint'/>
+    <frame name='wrist_camera_optical_joint' attached_to='wrist_camera_link'>
+      <pose>0 0 0 -1.5708 -0 -1.5708</pose>
+    </frame>
+    <frame name='wrist_camera_optical_frame' attached_to='wrist_camera_optical_joint'/>
+    <frame name='wrist_camera_joint' attached_to='panda_hand'>
+      <pose>0.04 0 0.03 0 -1.5708 0</pose>
+    </frame>
+    <frame name='wrist_camera_link' attached_to='wrist_camera_joint'/>
+    <frame name='panda_hand_joint' attached_to='panda_link7'>
+      <pose>0 0 0.107 0 0 -0.785398</pose>
+    </frame>
+    <frame name='panda_hand' attached_to='panda_hand_joint'/>
+  </model>
+  </world>
+</sdf>

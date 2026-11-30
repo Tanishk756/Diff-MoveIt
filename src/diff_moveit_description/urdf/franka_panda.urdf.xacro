@@ -1,0 +1,327 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda">
+  <!-- Include sub-macros -->
+  <xacro:include filename="$(find diff_moveit_description)/urdf/sensors/realsense_d435i.urdf.xacro"/>
+  <xacro:include filename="$(find diff_moveit_description)/urdf/sensors/ft_sensor.urdf.xacro"/>
+  <xacro:include filename="$(find diff_moveit_description)/urdf/ros2_control/franka_gazebo_control.xacro"/>
+
+  <!-- World link and base attachment -->
+  <link name="world"/>
+  <joint name="world_to_base_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="panda_link0"/>
+  </joint>
+
+  <!-- Link 0 -->
+  <link name="panda_link0">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link0.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link0.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.041018 -0.00014 0.049974" rpy="0 0 0"/>
+      <mass value="0.629769"/>
+      <inertia ixx="0.00315" ixy="8.2904e-07" ixz="0.00015" iyy="0.00388" iyz="8.2299e-06" izz="0.004285"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 1 & Link 1 -->
+  <joint name="panda_joint1" type="revolute">
+    <origin xyz="0 0 0.333" rpy="0 0 0"/>
+    <parent link="panda_link0"/>
+    <child link="panda_link1"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="87" velocity="2.1750"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link1">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link1.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link1.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.003875 0.002081 -0.04762" rpy="0 0 0"/>
+      <mass value="4.970684"/>
+      <inertia ixx="0.70337" ixy="-0.000139" ixz="0.006772" iyy="0.70661" iyz="0.019169" izz="0.009117"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 2 & Link 2 -->
+  <joint name="panda_joint2" type="revolute">
+    <origin xyz="0 0 0" rpy="-1.570796326794897 0 0"/>
+    <parent link="panda_link1"/>
+    <child link="panda_link2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.7628" upper="1.7628" effort="87" velocity="2.1750"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link2">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link2.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link2.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.003141 -0.02872  0.003495" rpy="0 0 0"/>
+      <mass value="0.646926"/>
+      <inertia ixx="0.007962" ixy="-0.003925" ixz="0.010254" iyy="0.02811" iyz="0.000704" izz="0.025995"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 3 & Link 3 -->
+  <joint name="panda_joint3" type="revolute">
+    <origin xyz="0 -0.316 0" rpy="1.570796326794897 0 0"/>
+    <parent link="panda_link2"/>
+    <child link="panda_link3"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="87" velocity="2.1750"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link3">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link3.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link3.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.027518 0.039252 -0.066502" rpy="0 0 0"/>
+      <mass value="3.228604"/>
+      <inertia ixx="0.037242" ixy="-0.004761" ixz="-0.011396" iyy="0.036155" iyz="-0.012805" izz="0.01083"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 4 & Link 4 -->
+  <joint name="panda_joint4" type="revolute">
+    <origin xyz="0.0825 0 0" rpy="1.570796326794897 0 0"/>
+    <parent link="panda_link3"/>
+    <child link="panda_link4"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.0718" upper="-0.0698" effort="87" velocity="2.1750"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link4">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link4.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link4.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.05317 0.104419 0.027454" rpy="0 0 0"/>
+      <mass value="3.587895"/>
+      <inertia ixx="0.025853" ixy="0.007796" ixz="-0.001332" iyy="0.019552" iyz="0.008641" izz="0.028323"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 5 & Link 5 -->
+  <joint name="panda_joint5" type="revolute">
+    <origin xyz="-0.0825 0.384 0" rpy="-1.570796326794897 0 0"/>
+    <parent link="panda_link4"/>
+    <child link="panda_link5"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="12" velocity="2.6100"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link5">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link5.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link5.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.011953 0.041065 -0.034104" rpy="0 0 0"/>
+      <mass value="1.225946"/>
+      <inertia ixx="0.035549" ixy="-0.002117" ixz="-0.004037" iyy="0.029474" iyz="0.000229" izz="0.008627"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 6 & Link 6 -->
+  <joint name="panda_joint6" type="revolute">
+    <origin xyz="0 0 0" rpy="1.570796326794897 0 0"/>
+    <parent link="panda_link5"/>
+    <child link="panda_link6"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.0175" upper="3.7525" effort="12" velocity="2.6100"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link6">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link6.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link6.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.060149 -0.014117 -0.010517" rpy="0 0 0"/>
+      <mass value="1.666555"/>
+      <inertia ixx="0.001964" ixy="0.000109" ixz="-0.001158" iyy="0.004354" iyz="0.000341" izz="0.005433"/>
+    </inertial>
+  </link>
+
+  <!-- Joint 7 & Link 7 (Flange) -->
+  <joint name="panda_joint7" type="revolute">
+    <origin xyz="0.088 0 0" rpy="1.570796326794897 0 0"/>
+    <parent link="panda_link6"/>
+    <child link="panda_link7"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8973" upper="2.8973" effort="12" velocity="2.6100"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+  <link name="panda_link7">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/link7.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/link7.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.010517 -0.004252 0.061597" rpy="0 0 0"/>
+      <mass value="0.735522"/>
+      <inertia ixx="0.012516" ixy="-0.000428" ixz="-0.001196" iyy="0.010027" iyz="-0.000741" izz="0.004815"/>
+    </inertial>
+  </link>
+
+  <!-- Hand attachment link -->
+  <joint name="panda_hand_joint" type="fixed">
+    <origin xyz="0 0 0.107" rpy="0 0 -0.785398163397"/>
+    <parent link="panda_link7"/>
+    <child link="panda_hand"/>
+  </joint>
+  <link name="panda_hand">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/hand.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/collision/hand.stl"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.01 0 0.03" rpy="0 0 0"/>
+      <mass value="0.73"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.0025" iyz="0" izz="0.0017"/>
+    </inertial>
+  </link>
+
+  <!-- Left Finger -->
+  <joint name="panda_finger_joint1" type="prismatic">
+    <origin xyz="0 0 0.0584" rpy="0 0 0"/>
+    <parent link="panda_hand"/>
+    <child link="panda_leftfinger"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.04" effort="20" velocity="0.2"/>
+  </joint>
+  <link name="panda_leftfinger">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/finger.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.02 0.015 0.04"/>
+      </geometry>
+      <origin xyz="0 0.01 0.02" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.015"/>
+      <origin xyz="0 0.01 0.02"/>
+      <inertia ixx="2.375e-6" ixy="0" ixz="0" iyy="2.375e-6" iyz="0" izz="7.5e-7"/>
+    </inertial>
+  </link>
+
+  <!-- Right Finger -->
+  <joint name="panda_finger_joint2" type="prismatic">
+    <origin xyz="0 0 0.0584" rpy="0 0 3.14159265359"/>
+    <parent link="panda_hand"/>
+    <child link="panda_rightfinger"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.04" effort="20" velocity="0.2"/>
+  </joint>
+  <link name="panda_rightfinger">
+    <visual>
+      <geometry>
+        <mesh filename="package://franka_description/meshes/robot_arms/fer/visual/finger.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.02 0.015 0.04"/>
+      </geometry>
+      <origin xyz="0 0.01 0.02" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.015"/>
+      <origin xyz="0 0.01 0.02"/>
+      <inertia ixx="2.375e-6" ixy="0" ixz="0" iyy="2.375e-6" iyz="0" izz="7.5e-7"/>
+    </inertial>
+  </link>
+
+  <!-- End Effector TCP Frame -->
+  <joint name="panda_tcp_joint" type="fixed">
+    <origin xyz="0 0 0.1034" rpy="0 0 0"/>
+    <parent link="panda_hand"/>
+    <child link="panda_tcp"/>
+  </joint>
+  <link name="panda_tcp"/>
+
+  <!-- Attach Eye-in-Hand RealSense Camera & 6-Axis Wrist F/T Sensor -->
+  <xacro:realsense_d435i prefix="wrist" parent="panda_hand">
+    <origin xyz="0.04 0 0.03" rpy="0 -1.57079632679 0"/>
+  </xacro:realsense_d435i>
+  <xacro:ft_sensor prefix="wrist" parent="panda_link7">
+    <origin xyz="0 0 0.098" rpy="0 0 0"/>
+  </xacro:ft_sensor>
+
+  <!-- Instantiate ros2_control Gazebo system -->
+  <xacro:franka_gazebo_control prefix="panda_"/>
+
+  <!-- Gazebo Sim ros2_control plugin -->
+  <gazebo>
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>$(find diff_moveit_controller)/config/diff_moveit_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

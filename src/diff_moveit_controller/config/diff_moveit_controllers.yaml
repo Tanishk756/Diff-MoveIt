@@ -1,0 +1,47 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 500  # 500 Hz real-time control loop
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_moveit_controller:
+      type: diff_moveit_controller/DiffMoveItController
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_local_topics: false
+
+diff_moveit_controller:
+  ros__parameters:
+    joints:
+      - panda_joint1
+      - panda_joint2
+      - panda_joint3
+      - panda_joint4
+      - panda_joint5
+      - panda_joint6
+      - panda_joint7
+
+    robot_links:
+      - panda_link1
+      - panda_link2
+      - panda_link3
+      - panda_link4
+      - panda_link5
+      - panda_link6
+      - panda_link7
+      - panda_hand
+
+    # Safety Barrier Function Parameters
+    barrier_gain_gamma: 10.0          # Extended class-K function gain \alpha(h) = \gamma * h
+    safety_margin_d_safe: 0.05        # 5 cm minimum clearance boundary
+    slack_penalty_lambda: 1000.0      # Quadratic slack variable penalty
+    max_solve_time_ms: 1.5            # 1.5 ms timeout limit for QP solve
+
+    # Franka Panda Hard Limits
+    velocity_limits: [2.175, 2.175, 2.175, 2.175, 2.610, 2.610, 2.610]
+    acceleration_limits: [15.0, 7.5, 10.0, 12.5, 15.0, 20.0, 20.0]
+
+    # Command interface type ("velocity" or "effort")
+    command_interface_type: "velocity"

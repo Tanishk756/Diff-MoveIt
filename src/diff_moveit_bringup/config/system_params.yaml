@@ -1,0 +1,7 @@
+diff_moveit_system:
+  ros__parameters:
+    barrier_gain_gamma: 10.0
+    safety_margin_d_safe: 0.05
+    slack_penalty_lambda: 1000.0
+    diffusion_horizon: 24
+    control_rate_hz: 500

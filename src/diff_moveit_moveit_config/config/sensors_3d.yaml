@@ -1,0 +1,11 @@
+sensors:
+  - wrist_camera_pointcloud
+wrist_camera_pointcloud:
+  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+  point_cloud_topic: /wrist_camera/points
+  max_range: 2.5
+  point_subsample: 1
+  padding_offset: 0.03
+  padding_scale: 1.0
+  max_update_rate: 15.0
+  filtered_subcloud_topic: /wrist_camera/filtered_points
