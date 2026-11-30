@@ -15,7 +15,7 @@ from diff_moveit_policy.models.vision_encoder import VisualFeatureEncoder
 from diff_moveit_policy.dataset.collect_demonstrations import generate_demonstrations
 
 
-def train_policy(epochs=80, batch_size=256, lr=1e-3):
+def train_policy(epochs=45, batch_size=256, lr=1.5e-3):
     ckpt_dir = "/mnt/c/Users/droni/Desktop/robot/src/diff_moveit_policy/checkpoints"
     demo_path = os.path.join(ckpt_dir, "demos.npz")
     ckpt_path = os.path.join(ckpt_dir, "diff_moveit_policy.pt")
@@ -30,14 +30,16 @@ def train_policy(epochs=80, batch_size=256, lr=1e-3):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Training End-to-End Visual + Goal Diffusion Policy on {device} ({n_train} samples)...")
 
-    dataset = TensorDataset(
-        torch.from_numpy(obs_np[:n_train]),
-        torch.from_numpy(img_np[:n_train]),
-        torch.from_numpy(act_np[:n_train]),
-    )
+    obs_t = torch.from_numpy(obs_np[:n_train])
+    img_t = torch.from_numpy(img_np[:n_train]).permute(0, 3, 1, 2).float() / 255.0
+    if img_t.shape[-1] != 64:
+        img_t = nn.functional.interpolate(img_t, size=(64, 64), mode='bilinear', align_corners=False)
+    act_t = torch.from_numpy(act_np[:n_train])
+
+    dataset = TensorDataset(obs_t, img_t, act_t)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=True, drop_last=True)
 
-    vision_enc = VisualFeatureEncoder(in_channels=3, out_dim=64).to(device)
+    vision_enc = VisualFeatureEncoder(in_channels=4, out_dim=64).to(device)
     unet = DiffusionTrajectoryUNet(action_dim=7, horizon=24, obs_dim=81).to(device)
 
     params = list(vision_enc.parameters()) + list(unet.parameters())
@@ -53,7 +55,7 @@ def train_policy(epochs=80, batch_size=256, lr=1e-3):
         total_loss = 0.0
         for obs_b, img_b, act_b in loader:
             obs_b = obs_b.to(device)
-            img_b = img_b.permute(0, 3, 1, 2).float().to(device) / 255.0
+            img_b = img_b.to(device)
             act_b = act_b.to(device)
             B = act_b.shape[0]
 
@@ -77,7 +79,7 @@ def train_policy(epochs=80, batch_size=256, lr=1e-3):
 
         scheduler.step()
         if epoch % 5 == 0 or epoch == 1:
-            print(f"Epoch {epoch:02d}/{epochs} | Visual+Diffusion MSE: {total_loss / len(loader):.5f}")
+            print(f"Epoch {epoch:02d}/{epochs} | Visual+Diffusion MSE: {total_loss / len(loader):.5f}", flush=True)
 
     os.makedirs(ckpt_dir, exist_ok=True)
     torch.save({

@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torchvision.models import resnet18
 
 
 class SpatialSoftmax(nn.Module):
@@ -20,22 +21,32 @@ class SpatialSoftmax(nn.Module):
 
 class VisualFeatureEncoder(nn.Module):
     """
-    Lightweight RGB-D Spatial-Softmax Vision Backbone for 30 Hz closed-loop inference.
+    Fast RGB-D Spatial-Softmax Vision Backbone (supports 64x64x4 or 224x224x4 ResNet-18).
     Maps (B, C_in, H, W) camera frames -> (B, out_dim) spatial feature embedding.
     """
-    def __init__(self, in_channels: int = 3, out_dim: int = 64):
+    def __init__(self, in_channels: int = 4, out_dim: int = 64, use_resnet: bool = False):
         super().__init__()
-        self.backbone = nn.Sequential(
-            nn.Conv2d(in_channels, 32, kernel_size=5, stride=2, padding=2),
-            nn.GroupNorm(4, 32),
-            nn.Mish(),
-            nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1),
-            nn.GroupNorm(8, 64),
-            nn.Mish(),
-            nn.Conv2d(64, 32, kernel_size=3, stride=2, padding=1),
-            nn.GroupNorm(4, 32),
-            nn.Mish(),
-        )
+        if use_resnet:
+            bb = resnet18(weights=None)
+            if in_channels != 3:
+                bb.conv1 = nn.Conv2d(in_channels, 64, kernel_size=7, stride=2, padding=3, bias=False)
+            self.backbone = nn.Sequential(
+                bb.conv1, bb.bn1, bb.relu, bb.maxpool,
+                bb.layer1, bb.layer2, bb.layer3, bb.layer4,
+                nn.Conv2d(512, 32, kernel_size=1),
+            )
+        else:
+            self.backbone = nn.Sequential(
+                nn.Conv2d(in_channels, 32, kernel_size=5, stride=2, padding=2),
+                nn.GroupNorm(4, 32),
+                nn.Mish(),
+                nn.Conv2d(32, 64, kernel_size=3, stride=2, padding=1),
+                nn.GroupNorm(8, 64),
+                nn.Mish(),
+                nn.Conv2d(64, 32, kernel_size=3, stride=2, padding=1),
+                nn.GroupNorm(4, 32),
+                nn.Mish(),
+            )
         self.spatial_softmax = SpatialSoftmax()
         self.proj = nn.Sequential(
             nn.Linear(64, out_dim),

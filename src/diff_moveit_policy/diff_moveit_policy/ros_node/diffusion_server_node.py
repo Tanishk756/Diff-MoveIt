@@ -40,7 +40,7 @@ class DiffusionServerNode(Node):
         device_str = self.get_parameter('device').value
         self.device = torch.device('cuda' if torch.cuda.is_available() and device_str == 'cuda' else 'cpu')
 
-        self.vision_encoder = VisualFeatureEncoder(in_channels=3, out_dim=64).to(self.device).eval()
+        self.vision_encoder = VisualFeatureEncoder(in_channels=4, out_dim=64).to(self.device).eval()
         self.model = DiffusionTrajectoryUNet(action_dim=7, horizon=self.horizon, obs_dim=81).to(self.device).eval()
 
         ckpt_path = self.get_parameter('checkpoint_path').value
@@ -101,6 +101,8 @@ class DiffusionServerNode(Node):
 
         self.joint_sub = self.create_subscription(JointState, '/joint_states', self.joint_state_callback, 10)
         self.cam_sub = self.create_subscription(Image, '/wrist_camera/image', self.camera_callback, 5)
+        self.depth_sub = self.create_subscription(Image, '/wrist_camera/depth', self.depth_callback, 5)
+        self.latest_depth_64 = np.zeros((64, 64, 1), dtype=np.uint8)
         self.chunk_pub = self.create_publisher(TrajectoryChunk, '/diff_moveit/trajectory_chunk', 10)
         self.status_pub = self.create_publisher(String, '/diff_moveit/task_status', 10)
 
@@ -113,6 +115,11 @@ class DiffusionServerNode(Node):
         if len(msg.velocity) >= 7:
             self.latest_q_dot = np.array(msg.velocity[:7], dtype=np.float64)
 
+    def depth_callback(self, msg: Image):
+        if msg.width > 0 and msg.height > 0 and len(msg.data) >= msg.width * msg.height:
+            d_np = np.frombuffer(msg.data[:msg.width * msg.height], dtype=np.uint8).reshape((msg.height, msg.width))
+            self.latest_depth_64 = cv2.resize(d_np, (64, 64), interpolation=cv2.INTER_AREA)[..., None]
+
     def camera_callback(self, msg: Image):
         if msg.width > 0 and msg.height > 0 and len(msg.data) >= msg.width * msg.height * 3:
             self.has_camera_frame = True
@@ -120,8 +127,9 @@ class DiffusionServerNode(Node):
                 (msg.height, msg.width, 3)
             )
             img_64 = cv2.resize(img_np, (64, 64), interpolation=cv2.INTER_AREA)
+            rgbd = np.concatenate([img_64, self.latest_depth_64], axis=-1)
             with torch.no_grad():
-                img_t = torch.from_numpy(img_64).permute(2, 0, 1).unsqueeze(0).float().to(self.device) / 255.0
+                img_t = torch.from_numpy(rgbd).permute(2, 0, 1).unsqueeze(0).float().to(self.device) / 255.0
                 self.latest_vis_feat = self.vision_encoder(img_t)
 
     def inference_step(self):

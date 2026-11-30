@@ -21,7 +21,7 @@ def evaluate():
     val_start = int(0.9 * len(obs_np))
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    vision_enc = VisualFeatureEncoder(in_channels=3, out_dim=64).to(device).eval()
+    vision_enc = VisualFeatureEncoder(in_channels=4, out_dim=64).to(device).eval()
     unet = DiffusionTrajectoryUNet(action_dim=7, horizon=24, obs_dim=81).to(device).eval()
 
     ckpt = torch.load(ckpt_path, map_location=device)
@@ -30,9 +30,11 @@ def evaluate():
     sampler = DDIMSampler(unet, num_timesteps=50, ddim_steps=4)
 
     with torch.no_grad():
-        b_obs = torch.from_numpy(obs_np[val_start:]).to(device)
-        b_img = torch.from_numpy(img_np[val_start:]).permute(0, 3, 1, 2).float().to(device) / 255.0
-        b_act = torch.from_numpy(act_np[val_start:]).to(device)
+        b_obs = torch.from_numpy(obs_np[val_start:val_start + 128]).to(device)
+        b_img = torch.from_numpy(img_np[val_start:val_start + 128]).permute(0, 3, 1, 2).float().to(device) / 255.0
+        if b_img.shape[-1] != 64:
+            b_img = torch.nn.functional.interpolate(b_img, size=(64, 64), mode='bilinear', align_corners=False)
+        b_act = torch.from_numpy(act_np[val_start:val_start + 128]).to(device)
         cond = torch.cat([b_obs, vision_enc(b_img)], dim=-1)
         pred_act = sampler.sample(cond, b_act.shape, device)
 

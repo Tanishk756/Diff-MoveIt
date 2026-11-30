@@ -68,7 +68,7 @@ def main():
                 mujoco.mj_forward(model, data)
 
             viewer.sync()
-            time.sleep(0.015)  # ~66 FPS native render
+            time.sleep(0.008)  # ~125 FPS smooth native render
 
 
 if __name__ == "__main__":
