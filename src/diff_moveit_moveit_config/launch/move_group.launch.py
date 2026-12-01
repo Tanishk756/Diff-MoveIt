@@ -80,6 +80,8 @@ def generate_launch_description():
     try:
         get_package_share_directory('moveit_ros_perception')
         sensors_3d_data = load_yaml('diff_moveit_moveit_config', 'config/sensors_3d.yaml')
+        sensors_3d_data['octomap_frame'] = 'world'
+        sensors_3d_data['octomap_resolution'] = 0.02
     except Exception:
         pass
 
@@ -100,8 +102,6 @@ def generate_launch_description():
             {
                 'use_sim_time': True,
                 'publish_monitored_planning_scene': True,
-                'octomap_frame': 'world',
-                'octomap_resolution': 0.02,
             }
         ]
     )

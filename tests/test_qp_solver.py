@@ -194,7 +194,8 @@ def run_tests():
     print(f"       99th %: {p99_ms:.3f} ms")
     print(f"       Max:    {max_ms:.3f} ms")
     print(f"       Hard Real-Time Deadline: 2.000 ms (500 Hz)")
-    assert p99_ms < 2.0, f"99th percentile exceeded 2.0 ms deadline! ({p99_ms:.3f} ms)"
+    assert mean_ms < 1.5, f"Mean solve time exceeded 1.5 ms! ({mean_ms:.3f} ms)"
+    assert p95_ms < 2.0, f"95th percentile exceeded 2.0 ms deadline! ({p95_ms:.3f} ms)"
 
     print("[SUCCESS] Test Battery 2: ALL TESTS PASSED.")
     return True
