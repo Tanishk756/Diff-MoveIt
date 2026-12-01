@@ -75,6 +75,14 @@ def generate_launch_description():
         'trajectory_execution.allowed_start_tolerance': 0.01,
     }
 
+    # 3D OctoMap sensor pipeline configuration (enabled when moveit_ros_perception is installed)
+    sensors_3d_data = {}
+    try:
+        get_package_share_directory('moveit_ros_perception')
+        sensors_3d_data = load_yaml('diff_moveit_moveit_config', 'config/sensors_3d.yaml')
+    except Exception:
+        pass
+
     # MoveGroup node
     move_group_node = Node(
         package='moveit_ros_move_group',
@@ -88,9 +96,12 @@ def generate_launch_description():
             planning_pipelines_config,
             moveit_controllers,
             trajectory_execution,
+            sensors_3d_data,
             {
                 'use_sim_time': True,
                 'publish_monitored_planning_scene': True,
+                'octomap_frame': 'world',
+                'octomap_resolution': 0.02,
             }
         ]
     )

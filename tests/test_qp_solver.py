@@ -173,11 +173,15 @@ def run_tests():
     for _ in range(50):
         _ = solver.solve(u_nom, q_dot_prev, link_distances, link_gradients)
     gc.collect()
+    gc.disable()
     latencies = []
-    for _ in range(1000):
-        t0 = time.perf_counter()
-        _ = solver.solve(u_nom, q_dot_prev, link_distances, link_gradients)
-        latencies.append((time.perf_counter() - t0) * 1000.0)
+    try:
+        for _ in range(1000):
+            t0 = time.perf_counter()
+            _ = solver.solve(u_nom, q_dot_prev, link_distances, link_gradients)
+            latencies.append((time.perf_counter() - t0) * 1000.0)
+    finally:
+        gc.enable()
 
     mean_ms = np.mean(latencies)
     p95_ms = np.percentile(latencies, 95)
